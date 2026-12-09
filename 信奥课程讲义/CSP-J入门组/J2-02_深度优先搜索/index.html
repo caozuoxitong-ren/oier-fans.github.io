@@ -1,0 +1,4272 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://oier.fans/%E4%BF%A1%E5%A5%A5%E8%AF%BE%E7%A8%8B%E8%AE%B2%E4%B9%89/CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-02_%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2/">
+      
+      
+        <link rel="prev" href="../J2-01_%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2/">
+      
+      
+        <link rel="next" href="../J2-03_%E6%90%9C%E7%B4%A2%E5%89%AA%E6%9E%9D/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>02 深度优先搜索 - 信奥爱好者 OIer Fans</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Sans:300,300i,400,400i,700,700i%7CFira+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Fira Sans";--md-code-font:"Fira Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#02" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="信奥爱好者 OIer Fans" class="md-header__button md-logo" aria-label="信奥爱好者 OIer Fans" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            信奥爱好者 OIer Fans
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              02 深度优先搜索
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="red"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2026NOI%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%92%8C%E8%AE%A4%E8%AF%81%E6%97%A5%E5%8E%86/" class="md-tabs__link">
+          
+  
+  
+  信息学奥赛
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_01_%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%85%A5%E9%97%A8/" class="md-tabs__link">
+          
+  
+  
+  C++语法基础
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../J1-01_STL%E8%BF%9B%E9%98%B6/" class="md-tabs__link">
+          
+  
+  
+  CSP-J入门组
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://zh.cppreference.com/cpp" class="md-tabs__link">
+        
+  
+  
+    
+  
+  C++参考手册
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tools/diff-tool/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  文本对比工具
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="信奥爱好者 OIer Fans" class="md-nav__button md-logo" aria-label="信奥爱好者 OIer Fans" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    信奥爱好者 OIer Fans
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    信息学奥赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    信息学奥赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    赛事信息
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    赛事信息
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2026NOI%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%92%8C%E8%AE%A4%E8%AF%81%E6%97%A5%E5%8E%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026NOI系列活动和认证日历
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/CSP-JS%E5%8C%97%E4%BA%AC%E5%8E%86%E5%B9%B4%E5%88%86%E6%95%B0%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    北京地区CSP-JS历年分数线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2025CSP-JS%E5%A4%8D%E8%B5%9B%E5%90%84%E7%9C%81%E5%88%86%E6%95%B0%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025CSP-JS复赛各省分数线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术规则
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    技术规则
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E6%8A%80%E6%9C%AF%E8%A7%84%E5%88%99/NOI%E5%92%8CGESP%E9%BB%98%E8%AE%A4%E7%BC%96%E8%AF%91%E5%99%A8%E7%89%88%E6%9C%AC%E5%8C%BA%E5%88%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NOI和GESP默认编译器版本区别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++语法基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++语法基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_01_%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%85%A5%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 程序设计入门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_02_%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 变量及其输入输出
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_03_%E5%88%86%E6%94%AF%E8%AF%AD%E5%8F%A5%E4%B8%8E%E6%AF%94%E8%BE%83%E8%BF%90%E7%AE%97%E7%AC%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 比较运算符与if语句
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_04_%E5%88%86%E6%94%AF%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 分支嵌套与逻辑运算符
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_05_while%E4%B8%8Edo-while%E5%BE%AA%E7%8E%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 while和do-while循环
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_06_for%E5%BE%AA%E7%8E%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 for循环
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_07_%E5%BE%AA%E7%8E%AF%E8%AF%BB%E5%85%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 循环读入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_08_%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_09_%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%88%86%E6%94%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 循环与分支
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_10_%E5%BE%AA%E7%8E%AF%E5%B5%8C%E5%A5%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 循环嵌套
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_11_%E5%BE%AA%E7%8E%AF%E4%B9%A0%E9%A2%98%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 循环习题分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-05_char%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 char数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-06_%E5%A4%9A%E7%BB%B4%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 多维数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-07_%E6%A0%87%E5%87%86%E5%BA%93%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 标准库函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-10_vector%E5%8F%8A%E5%85%B6%E6%8E%92%E5%BA%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 vector及其排序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSP-J入门组
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSP-J入门组
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-01_STL%E8%BF%9B%E9%98%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 STL进阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-02_%E5%89%8D%E7%BC%80%E5%92%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 前缀和
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-03_%E5%B7%AE%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 差分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-04_%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 唯一分解定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-05_%E9%80%92%E5%BD%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-06_%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 欧几里得算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-07_%E5%BF%AB%E9%80%9F%E5%B9%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 快速幂
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-08_%E7%B4%A0%E6%95%B0%E7%AD%9B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 素数筛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-09_%E5%8F%8C%E6%8C%87%E9%92%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 双指针
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-10_%E6%A0%88%E5%92%8C%E9%98%9F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 栈和队列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-11_%E9%93%BE%E8%A1%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 链表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-12_%E8%B4%AA%E5%BF%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 贪心
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-13_%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 优先队列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-14_%E4%BA%8C%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 二分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-15_%E9%AB%98%E7%B2%BE%E5%BA%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 高精度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-16_%E4%BA%8C%E7%BB%B4%E5%89%8D%E7%BC%80%E5%92%8C%E4%B8%8E%E4%BA%8C%E7%BB%B4%E5%B7%AE%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 二维前缀和与二维差分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-01_%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 广度优先搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 深度优先搜索
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 深度优先搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、解空间和搜索树
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、解空间和搜索树">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 搜索是一种枚举：解空间
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 这么多解，如何组织：搜索树
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 扩展方式：按层扩展，还是能深则深
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、深搜的执行过程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、深搜的执行过程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-dfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 一次 DFS 是怎么执行的
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 三个关键动作与回溯的本质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 终止条件与答案记录
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、深搜解题的分析框架
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、深搜解题的分析框架">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 先判断：这题该不该搜
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 切入的关键：先看清答案的“形状”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 设计状态：我此刻站在哪，还要记住什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 枚举选择：下一步能做什么，且不重不漏
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 确定终止与记录答案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 判重与标记：什么时候撤销
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 评估搜索量，剪枝优化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 落地：程序框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-6204" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 完整走一遍：以 6204 数字分解为例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、三类经典深搜类型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、三类经典深搜类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 网格图：枚举位置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 排列：枚举顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 组合与子集：枚举集合
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、经典例题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、经典例题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1p1785-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：P1785 01 迷宫
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2p1097-1n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：P1097 1~n 的全排列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3p1099-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 3：P1099 n 个整数全排列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4p1088" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 4：P1088 选数字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56204" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 5：6204 数字分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6p1813" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 6：P1813 方阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-03_%E6%90%9C%E7%B4%A2%E5%89%AA%E6%9E%9D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 搜索剪枝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-04_%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E5%85%A5%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 动态规划入门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-05_%E7%BB%8F%E5%85%B8%E7%BA%BF%E6%80%A7%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 经典线性动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://zh.cppreference.com/cpp" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++参考手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/diff-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文本对比工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、解空间和搜索树
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、解空间和搜索树">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 搜索是一种枚举：解空间
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 这么多解，如何组织：搜索树
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 扩展方式：按层扩展，还是能深则深
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、深搜的执行过程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、深搜的执行过程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-dfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 一次 DFS 是怎么执行的
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 三个关键动作与回溯的本质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 终止条件与答案记录
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、深搜解题的分析框架
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、深搜解题的分析框架">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 先判断：这题该不该搜
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 切入的关键：先看清答案的“形状”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 设计状态：我此刻站在哪，还要记住什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 枚举选择：下一步能做什么，且不重不漏
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 确定终止与记录答案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 判重与标记：什么时候撤销
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 评估搜索量，剪枝优化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 落地：程序框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-6204" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 完整走一遍：以 6204 数字分解为例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、三类经典深搜类型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、三类经典深搜类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 网格图：枚举位置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 排列：枚举顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 组合与子集：枚举集合
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、经典例题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、经典例题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1p1785-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：P1785 01 迷宫
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2p1097-1n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：P1097 1~n 的全排列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3p1099-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 3：P1099 n 个整数全排列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4p1088" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 4：P1088 选数字
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56204" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 5：6204 数字分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6p1813" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 6：P1813 方阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="02">第 02 课　深度优先搜索</h1>
+<p>深度优先搜索与三类枚举框架</p>
+<blockquote>
+<p>学习目标：理解解空间与搜索树的关系，能画出题目的搜索树并估算规模；掌握 DFS 的递归执行过程与回溯机制，分清“递归往下走”和“回溯恢复现场”各自负责什么；能用“状态、选择、出口、答案、回溯”五个量分析一道搜索题；能写网格图、排列、组合与子集三类基本枚举。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、解空间和搜索树</h2>
+<h3 id="11">1.1 搜索是一种枚举：解空间</h3>
+<p>搜索的策略很朴素：<strong>把所有可能的解都看一遍，从中找到所要的答案。</strong></p>
+<p>所有可能的解构成的集合，就叫<strong>解空间</strong>。所以搜索本质上是一种<strong>枚举</strong>——它不靠公式一步算出答案，而是把解空间里的解逐个检查（或边生成边检查），挑出满足要求的那个。</p>
+<ul>
+<li>走迷宫：解空间是从起点出发的所有走法；</li>
+<li>全排列：解空间是 <code>n!</code> 种排列；</li>
+<li>从 <code>n</code> 个里选 <code>m</code> 个：解空间是 <code>C(n,m)</code> 种组合。</li>
+</ul>
+<p>解空间是题目所有答案的集合，由题目静态地决定，不依赖你打算怎么搜。</p>
+<h3 id="12">1.2 这么多解，如何组织：搜索树</h3>
+<p>解空间里的解往往多到无法一一罗列，需要一种方式把它们组织起来、有条理地看一遍。搜索的做法是：<strong>从初始状态出发，每做一个选择就前进一步；把这些“状态 + 选择”画成一棵树</strong>，这就是<strong>搜索树</strong>。</p>
+<div class="highlight"><pre><span></span><code>                  初始状态（根）
+                /      |      \
+             选择1    选择2   选择3         ← 第一层的分支
+            /          |         \
+         状态A        状态B      状态C      ← 下一层的节点
+</code></pre></div>
+<p>根节点是初始状态，内部节点是中间局面，叶子是走到底的局面，可能合法也可能不合法。</p>
+<p>搜索树里有两样东西：</p>
+<ul>
+<li><strong>节点</strong>：一个“局面”，节点里面装的是<strong>状态</strong>。状态又分两类：<ul>
+<li><strong>标识状态</strong>：唯一确定“这是哪个节点”，例如迷宫的坐标 <code>(x, y)</code>、排列的“填到第几位”、整数拆分的“剩余和”；</li>
+<li><strong>属性状态</strong>：节点附带的辅助信息，例如是否被选择过<code>vis[i]</code>、走了几步 <code>step</code>、当前和 <code>sum</code>、当前路径 <code>path</code>。</li>
+</ul>
+</li>
+<li><strong>边</strong>：一次<strong>选择</strong>，也就是一个分支。在当前状态节点，通过一次选择，就可以转移到它的子节点（下一个状态节点）。</li>
+</ul>
+<p>状态决定节点，选择决定边。同一道题用不同顺序枚举，树的形状不同，但节点集合相同；判重所依据的是节点，因而依据的是<strong>状态</strong>，不是枚举顺序。</p>
+<p><strong>树的规模</strong>：每个节点分 <code>b</code> 叉、深 <code>d</code> 层，叶子数约为 <code>b^d</code>。代入具体数字：</p>
+<ul>
+<li>9 个数的全排列：<code>9! = 362880</code>；</li>
+<li>20 个元素的选或不选：<code>2^20 ≈ 10^6</code>；</li>
+<li>30 个元素的选或不选：<code>2^30 ≈ 10^9</code>；</li>
+<li>网格上每步四方向走 10 步：<code>4^10 ≈ 10^6</code>，每深一层再乘四。</li>
+</ul>
+<p>搜索规模由 <code>b</code> 和 <code>d</code> 决定：选择（或操作）的情况数决定了分叉数 <code>b</code>，选择的步数决定了深度 <code>d</code>。</p>
+<p>同一个解空间可以对应多棵不同的搜索树：如从 <code>1~4</code> 中选两个数，解空间固定为六组(1,2)(1,3)(1,4)(2,3)(2,4)(3,4)；用“先固定第一个数再枚举第二个数”的树，或用“逐个选/不选”的二叉树，答案相同、树不同。搜索树必须<strong>覆盖解空间</strong>：某个分支没有被展开、而其中存在合法答案，搜索结果就不完整。</p>
+<h3 id="13">1.3 扩展方式：按层扩展，还是能深则深</h3>
+<p>有了搜索树，下一步是“按什么顺序把它看完”。扩展方式主要有两种：</p>
+<ul>
+<li><strong>按层扩展</strong>：先把同一层的节点都处理完，再进入下一层，像水波一圈一圈往外扩——这就是<strong>广度优先搜索（BFS）</strong>；</li>
+<li><strong>能深则深</strong>：从根出发，沿着一条枝一直往下钻，钻不动了再退回上一个岔路口换一条枝——这就是<strong>深度优先搜索（DFS）</strong>。</li>
+</ul>
+<p>两种走法都能把整棵搜索树看完，都具备完备性，区别只在于<strong>节点扩展的顺序</strong>：BFS 按层，DFS 按深度。</p>
+<p>本课要学的，就是“能深则深”的<strong>深度优先搜索</strong>——它顺着一条枝一路钻到底，天然适合用递归实现。</p>
+<hr />
+<h2 id="_2">二、深搜的执行过程</h2>
+<p>深搜的思想，可以简单概括为：<strong>能深则深，不能深则退</strong>。</p>
+<h3 id="21-dfs">2.1 一次 DFS 是怎么执行的</h3>
+<p>用“输出 1~3 的全排列”完整走一遍。</p>
+<p><code>dfs(pos)</code> 表示“正在填第 <code>pos</code> 位”。每一层的工作是：枚举这一位能填哪个数，选定后进入下一层。</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">){</span><span class="w"> </span><span class="n">输出</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="mf">1.</span><span class="p">.</span><span class="n">n</span><span class="p">];</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// 终止：填满</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w">     </span><span class="c1">// 这个数已经在这条路径上</span>
+<span class="w">        </span><span class="n">path</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w">           </span><span class="c1">// 选择</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">            </span><span class="c1">// 进入下一层</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w">          </span><span class="c1">// 返回后撤销</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>以 <code>n = 3</code> 为例，执行顺序是：</p>
+<p><img alt="alt text" src="../%E5%85%A8%E6%8E%92%E5%88%97.png" /></p>
+<p>执行中两个方向交替进行：<strong>递归</strong>（函数调用自己，沿搜索树进入一层）与<strong>回溯</strong>（函数返回，沿原路退回一层）。调用栈与路径一一对应——栈叠了几层，路径就有几步，所以“怎么走过来的”不用另外记录。</p>
+<p>走到 <code>123</code> 时，路径是 1→2→3，正好对应 <code>dfs(1)→dfs(2)→dfs(3)</code> 这几层调用；<code>dfs(4)</code> 返回后弹掉最上面一层，路径回到 1→2，这就是回溯。</p>
+<h3 id="22">2.2 三个关键动作与回溯的本质</h3>
+<p>把代码拆开看，进入一层、退出一层，来回都围绕三个动作：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">动作</th>
+<th style="text-align: left;">时机</th>
+<th style="text-align: left;">做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">进入下一层之前</td>
+<td style="text-align: left;">枚举本层可选的动作，把选中的记进 <code>path</code>、标进 <code>vis</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">递归</td>
+<td style="text-align: left;">选定之后</td>
+<td style="text-align: left;">调用 <code>dfs(下一层)</code>，下探一层</td>
+</tr>
+<tr>
+<td style="text-align: left;">回溯</td>
+<td style="text-align: left;">返回之后</td>
+<td style="text-align: left;">撤销本层的记录，让兄弟分支看到“选择之前”的局面</td>
+</tr>
+</tbody>
+</table>
+<p>三者必须<strong>成对、同层</strong>：选择与回溯针对同一个对象；少了回溯，兄弟分支会被污染；回溯写错位置，又会把还没返回的分支撤销掉。</p>
+<p><strong>回溯的对象是“共享状态”。</strong> 局部变量（形参、循环变量）由调用栈自动保存和恢复；但全局的 <code>vis</code>、<code>path</code>、计数器这些共享状态，函数返回时不会自动复原，必须手动撤销。回溯要写的，就是这一处——也是最容易漏的一处。</p>
+<p>一句话：<strong>递归负责“往下走”，回溯负责“退回来时把现场恢复原样”</strong>，两者配合，DFS 才能走遍整棵树。</p>
+<h3 id="23">2.3 终止条件与答案记录</h3>
+<p>递归不能无边无际，需要<strong>终止条件</strong>（也叫递归边界、base case），写在函数最前面。常见两类：</p>
+<ol>
+<li><strong>到达边界</strong>：<code>pos == n + 1</code>（填满）、<code>s == 0</code>（凑完）、步数用尽——此时记录答案；</li>
+<li><strong>找到即止</strong>：判定存在性的题目，确认找到就一路返回，不再搜其余分支。</li>
+</ol>
+<p>“到达边界”时，搜到的答案常有两种形态：</p>
+<ul>
+<li><strong>节点解</strong>：答案就是“到达这个节点时的状态”。例如 N 皇后、数独、迷宫终点、八数码目标布局——到达即记录或输出，一般不需要额外的 <code>path</code>；</li>
+<li><strong>路径解</strong>：答案是“从根走到这个节点的路径”，即沿途的选择序列。例如全排列、迷宫走法、括号序列、整数拆分——需要 <code>path</code> 存沿途选择，回溯时撤销。</li>
+</ul>
+<p>全排列是典型的路径解：输出的 <code>path[1..n]</code> 就是一路选下来的序列。题目要的是最终局面（节点解）还是过程本身（路径解），决定了要不要开 <code>path</code>、<code>vis</code> 怎么用。</p>
+<hr />
+<h2 id="_3">三、深搜解题的分析框架</h2>
+<p>拿到一道题，如果想用深搜解决，不要急着敲代码。先把下面几个问题按顺序回答清楚。</p>
+<h3 id="31">3.1 先判断：这题该不该搜</h3>
+<p>先问三个问题：</p>
+<ol>
+<li><strong>答案是不是“从一堆可能性里挑出来”的？</strong> 全排列、组合、子集、走法、分配方案——是，才考虑搜索；</li>
+<li><strong>能不能不算，直接推？</strong> 能用公式、贪心、DP 一步得出答案的，就不要搜（搜索是最后手段）；</li>
+<li><strong>规模大不大？</strong> 每层 <code>b</code> 个分支、深 <code>d</code> 层，规模约 <code>b^d</code>；超过约 <code>10^7~10^8</code> 就要慎重，要么剪枝，要么换算法。</li>
+</ol>
+<p>还要和 BFS 分工：<strong>求最少步数用 BFS，求全部方案 / 方案数 / 具体路径用 DFS</strong>。</p>
+<p>三个问题都指向“枚举、且规模可控”，就可以用深搜。</p>
+<h3 id="32">3.2 切入的关键：先看清答案的“形状”</h3>
+<p>分析的第一步不是想状态，而是<strong>看答案长什么样</strong>。答案的形态决定后面怎么枚举：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">答案形态</th>
+<th style="text-align: left;">例子</th>
+<th style="text-align: left;">枚举类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一个排列（顺序有关）</td>
+<td style="text-align: left;">全排列</td>
+<td style="text-align: left;">排列型</td>
+</tr>
+<tr>
+<td style="text-align: left;">一个组合（挑 m 个，顺序无关）</td>
+<td style="text-align: left;">选数</td>
+<td style="text-align: left;">组合型</td>
+</tr>
+<tr>
+<td style="text-align: left;">一个子集（每个元素要或不要）</td>
+<td style="text-align: left;">子集和</td>
+<td style="text-align: left;">指数型</td>
+</tr>
+<tr>
+<td style="text-align: left;">一条路径（从起点走到终点）</td>
+<td style="text-align: left;">迷宫</td>
+<td style="text-align: left;">路径型</td>
+</tr>
+<tr>
+<td style="text-align: left;">一个分配（东西分到几个位置）</td>
+<td style="text-align: left;">拼正方形</td>
+<td style="text-align: left;">分派型</td>
+</tr>
+<tr>
+<td style="text-align: left;">一串状态 / 操作序列</td>
+<td style="text-align: left;">数字分解</td>
+<td style="text-align: left;">隐式型</td>
+</tr>
+</tbody>
+</table>
+<p>这一步就是“切入”：看清答案形状，就知道该往哪一类枚举上靠。</p>
+<h3 id="33">3.3 设计状态：我此刻站在哪，还要记住什么</h3>
+<p>状态 = 描述“当前进度”的最小信息。问自己三句话：</p>
+<ul>
+<li><strong>我在哪？</strong>——搜索树的第几层 / 什么位置（<code>pos</code>、坐标 <code>(x,y)</code>、剩余和 <code>s</code>）；</li>
+<li><strong>我带了什么？</strong>——已经做过的选择（<code>used[]</code>、<code>path</code>、已选个数）；</li>
+<li><strong>我还剩什么？</strong>——还可以做什么（剩余可选集合、剩余容量）。</li>
+</ul>
+<p>状态一般会<strong>取最小</strong>：少一项无法继续往下走，多一项就是冗余。能由其他信息推出来的，一般不必额外增加状态。状态分两类：（1）<strong>标识状态</strong>（唯一确定这是哪个节点，如坐标<code>(x,y)</code>、位置<code>pos</code>等）；（2）<strong>属性状态</strong>（节点附带的辅助信息，如 <code>step</code>、<code>sum</code>、<code>path</code>等）。</p>
+<h3 id="34">3.4 枚举选择：下一步能做什么，且不重不漏</h3>
+<p>从当前状态出发，把所有可能的下一步列出来：</p>
+<ul>
+<li>网格：上下左右；</li>
+<li>排列：这一位放哪个没用过的数；</li>
+<li>组合：从 <code>start</code> 往后选；</li>
+<li>子集：选 / 不选；</li>
+<li>隐式：把“一步操作”翻译成状态转移。</li>
+</ul>
+<p>两个要求：</p>
+<ol>
+<li><strong>完整</strong>：每个选择都枚举到，否则漏解；</li>
+<li><strong>不重</strong>：用有序枚举（递增 <code>start</code>、<code>i &gt; path[pos-1]</code>）或 <code>vis</code> 判重，避免同一方案被搜多次。</li>
+</ol>
+<p>顺便估一下分叉数 <code>b</code>——它直接决定搜索量。</p>
+<h3 id="35">3.5 确定终止与记录答案</h3>
+<p>终止条件分两类：到达边界（填满 / 凑完 / 步数用尽）、找到即止（存在性问题）。</p>
+<p>答案记在两种地方：<strong>节点解</strong>（节点状态本身就是答案）或<strong>路径解</strong>（<code>path</code> 序列是答案）。</p>
+<h3 id="36">3.6 判重与标记：什么时候撤销</h3>
+<ul>
+<li><strong>要不要判重？</strong> 如果同一状态能从不同路径到达，就需要 <code>vis</code> 或状态判重；如果是树状、每步只往前走，就不需要；</li>
+<li><strong>标记什么时候撤销？</strong> 如求连通块 / 遍历不撤销；求路径 / 方案往往需要撤销等。</li>
+</ul>
+<h3 id="37">3.7 评估搜索量，剪枝优化</h3>
+<p>用分支数 <code>b</code> 和深度 <code>d</code> 估出大致规模。先写“裸搜”，能过样例、能过小数据，再按数据范围加剪枝：可行性、最优性、去重（剪枝在后续课程讲解，这里暂不展开）。</p>
+<h3 id="38">3.8 落地：程序框架</h3>
+<p>前面的分析都清楚后，代码只是把它们翻译一遍：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="n">状态参数</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">终止条件</span><span class="p">){</span><span class="w"> </span><span class="n">记录答案</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">      </span><span class="c1">// 终点</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="n">每个选择</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">不合法</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w">               </span><span class="c1">// 过滤</span>
+<span class="w">        </span><span class="n">做选择</span><span class="p">;</span><span class="w">                            </span><span class="c1">// 标记</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">下一状态</span><span class="p">);</span><span class="w">                     </span><span class="c1">// 下探</span>
+<span class="w">        </span><span class="n">撤销选择</span><span class="p">;</span><span class="w">                          </span><span class="c1">// 回溯</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="39-6204">3.9 完整走一遍：以 6204 数字分解为例</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">这道题的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断</td>
+<td style="text-align: left;">要输出所有和式 → 枚举，规模可接受</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案形状</td>
+<td style="text-align: left;">一串不增的正整数 → 隐式型</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;">剩余和 <code>s</code>、已选序列 <code>path</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">选一个 <code>i</code>，不超过上一个数</td>
+</tr>
+<tr>
+<td style="text-align: left;">终止</td>
+<td style="text-align: left;"><code>s == 0</code> 输出；无路可走则返回</td>
+</tr>
+<tr>
+<td style="text-align: left;">判重</td>
+<td style="text-align: left;">“不增”天然去重，不需要 <code>vis</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;">与拆分数量同阶，<code>n ≤ 30</code> 可接受</td>
+</tr>
+<tr>
+<td style="text-align: left;">框架</td>
+<td style="text-align: left;">见例题 5</td>
+</tr>
+</tbody>
+</table>
+<p>把这张表填完，代码几乎就是照着写出来的。</p>
+<p><strong>小结</strong>：分析框架 = 判断该不该搜 → 看答案形状 → 定状态 → 列选择 → 定终止 → 是否回溯 → 剪枝优化 → 程序实现。前六步想清楚，最后一步水到渠成。</p>
+<hr />
+<h2 id="_4">四、三类经典深搜类型</h2>
+<p>前面讲的是框架，这一章把它落到三类最常见的枚举对象上。三者的区别，是被枚举的东西从“位置”变成“顺序”，再变成“集合”。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">枚举什么</th>
+<th style="text-align: left;">答案形状</th>
+<th style="text-align: left;">典型题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">网格图</td>
+<td style="text-align: left;">位置</td>
+<td style="text-align: left;">路径 / 可达区域</td>
+<td style="text-align: left;">迷宫、连通块</td>
+</tr>
+<tr>
+<td style="text-align: left;">排列</td>
+<td style="text-align: left;">顺序</td>
+<td style="text-align: left;">一个序列</td>
+<td style="text-align: left;">全排列</td>
+</tr>
+<tr>
+<td style="text-align: left;">组合与子集</td>
+<td style="text-align: left;">集合</td>
+<td style="text-align: left;">一组数 / 一个子集</td>
+<td style="text-align: left;">选数、子集和</td>
+</tr>
+</tbody>
+</table>
+<p>判断该用哪类，回到 3.2：先看答案形状。</p>
+<h3 id="41">4.1 网格图：枚举位置</h3>
+<p><strong>适用</strong>：迷宫、连通块、棋盘上的走法、需要“走到某个位置”的问题。</p>
+<p><strong>状态</strong>：坐标 <code>(x, y)</code>（需要时再加方向、步数、已收集的物品）。<strong>选择</strong>：方向数组给出的 2/4/8 个方向。<strong>终止</strong>：到达目标、走不通。<strong>答案</strong>：能不能到（节点解）、走了几步、或者数一数能到多少格。</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span><span class="w">   </span><span class="c1">// 上、下、左、右</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">dy</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">){</span>
+<span class="w">    </span><span class="n">vis</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">nx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dx</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">ny</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dy</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">nx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nx</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">ny</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">ny</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// 越界</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">vis</span><span class="p">[</span><span class="n">nx</span><span class="p">][</span><span class="n">ny</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w">                          </span><span class="c1">// 已访问</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="n">nx</span><span class="p">][</span><span class="n">ny</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'#'</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w">                     </span><span class="c1">// 墙/条件</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span><span class="w"> </span><span class="n">ny</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>四个过滤</strong>：出界、重复、题目条件、更进一步的限制。先过滤、后递归，是所有搜索题通用的结构。</p>
+<p><strong><code>vis</code> 怎么用</strong>：连通块 / 遍历——标记不撤销；迷宫路径 / 方案数——标记要撤销（原理见 2.2）。</p>
+<p><strong>常见变体</strong>：</p>
+<ul>
+<li>八方向：马走日、八皇后式的移动，把 <code>dx/dy</code> 扩成 8 个；</li>
+<li>带方向状态：不允许连续转弯、掉头，就把“当前朝向”并进状态；</li>
+<li>带额外状态：钥匙、传送门、剩余能量，把“拿到的东西”并进状态。</li>
+</ul>
+<h3 id="42">4.2 排列：枚举顺序</h3>
+<p><strong>适用</strong>：全排列、需要“顺序”的方案、每个元素恰好用一次。</p>
+<p><strong>状态</strong>：<code>pos</code>（填到第几位）+ <code>used[]</code>（哪些元素用过）。<strong>选择</strong>：这一位放哪个没用过的元素。<strong>终止</strong>：<code>pos &gt; n</code>，填满。<strong>答案</strong>：<code>path[1..n]</code> 这个序列（路径解）。</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">){</span><span class="w"> </span><span class="n">输出</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="mf">1.</span><span class="p">.</span><span class="n">n</span><span class="p">];</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">used</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">used</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">  </span><span class="n">path</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">used</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w">              </span><span class="c1">// 撤销</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>字典序</strong>：<code>i</code> 从小到大枚举、按位置逐个确定，输出天然是字典序。输入是任意 <code>n</code> 个数时，先排序，让 <code>path</code> 存下标、输出取 <code>a[path[pos]]</code>。</p>
+<p><strong>重复元素</strong>：有重复数字时要跳过同层重复——排序后，<code>if(i &gt; 1 &amp;&amp; a[i] == a[i-1] &amp;&amp; !used[i-1]) continue;</code>（前一个相同的还没用，就跳过这一个），保证每个不同的排列只输出一次。</p>
+<h3 id="43">4.3 组合与子集：枚举集合</h3>
+<p>组合和子集都是“从集合里挑”，区别是：<strong>组合挑恰好 k 个、不管顺序；子集每个元素“要或不要”。</strong></p>
+<p><strong>组合（<code>start</code> 递增）</strong>：下一层只从更大的下标开始，天然去重、天然有序，不需要 <code>vis</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">dep</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">start</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">dep</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">k</span><span class="p">){</span><span class="w"> </span><span class="n">输出</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">start</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="n">path</span><span class="p">[</span><span class="n">dep</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">dep</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>子集（每个元素选 / 不选）</strong>：每个元素两支决策，深度 n 的二叉树。</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">dep</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">dep</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">){</span><span class="w"> </span><span class="n">记录当前子集</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">dep</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">                    </span><span class="c1">// 不选第 dep 个</span>
+<span class="w">    </span><span class="n">path</span><span class="p">[</span><span class="o">++</span><span class="n">tot</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">dep</span><span class="p">];</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">dep</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">                    </span><span class="c1">// 选第 dep 个</span>
+<span class="w">    </span><span class="o">--</span><span class="n">tot</span><span class="p">;</span><span class="w">                           </span><span class="c1">// 撤销</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>两者怎么选</strong>：</p>
+<ul>
+<li>只要“恰好 k 个” → 用组合，搜索量 <code>C(n,k)</code>；</li>
+<li>要“所有子集”（任意大小，或按“和 / 满足条件”筛选）→ 用子集，搜索量 <code>2^n</code>；</li>
+<li>子集写法也能做“恰好 k 个”：在 <code>cnt == k</code> 时记录，但搜索量是 <code>2^n</code>，不如组合写法省。</li>
+</ul>
+<p><strong>重复元素</strong>：排序后，同层跳过相同元素（<code>i &gt; start &amp;&amp; a[i] == a[i-1]</code>）。</p>
+<hr />
+<h2 id="_5">五、经典例题</h2>
+<h3 id="1p1785-01">例 1：P1785 01 迷宫</h3>
+<p><strong>题目描述</strong></p>
+<p>有一个仅由数字 <code>0</code> 与 <code>1</code> 组成的 <code>n × n</code> 格迷宫。若你位于一格 <code>0</code> 上，你可以移动到相邻 4 格中的某一格 <code>1</code> 上；若位于 <code>1</code> 上，可以移动到相邻 4 格中的某一格 <code>0</code> 上。给定 <code>m</code> 次询问，每次问从某一格开始能移动到多少个格子（包含自身）。</p>
+<p>数据范围：<code>n ≤ 100</code>，<code>m ≤ 100</code>，所有格子互相可达。</p>
+<div class="highlight"><pre><span></span><code>输入：
+2 2
+01
+10
+1 1
+2 2
+输出：
+4
+4
+</code></pre></div>
+<p><strong>题意归纳</strong></p>
+<p>按“数字不同”的规则扩展，能到达的格子构成一个连通块，问题化为网格遍历，<code>vis</code> 不撤销。</p>
+<p><strong>按分析框架走一遍</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">这题的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断</td>
+<td style="text-align: left;">每次询问“能到多少格” → 枚举可达区域，规模 O(n²)，可搜</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案形状</td>
+<td style="text-align: left;">一个可达区域的格子数 → 网格图</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;">坐标 <code>(x, y)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">上下左右四方向，数字相异的未访问邻居</td>
+</tr>
+<tr>
+<td style="text-align: left;">终止</td>
+<td style="text-align: left;">无路可走（没有合法邻居）→ 返回</td>
+</tr>
+<tr>
+<td style="text-align: left;">判重</td>
+<td style="text-align: left;"><code>vis</code> 标记，不撤销（连通块）</td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;">每次询问 O(n²)，共 O(mn²)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>思路</strong></p>
+<p>每进入一个格子 <code>ans++</code>，再把数字相异的未访问邻居递归下去。过滤条件只有三条：越界、已访问、数字相同。</p>
+<p><strong>关键要点</strong></p>
+<ul>
+<li>相邻格子的数字必须不同才能走（<code>G[nx][ny] != G[x][y]</code>）；</li>
+<li>每次询问前清空 <code>vis</code> 和 <code>ans</code>，否则结果会串；</li>
+<li>在函数入口处 <code>ans++</code>，起点也要算进去；</li>
+<li>连通块题：标记不撤销。</li>
+</ul>
+<p><strong>算法步骤</strong></p>
+<ol>
+<li>读入 <code>n, m</code> 和迷宫；</li>
+<li>每个询问：<code>memset(vis, 0, sizeof vis)</code>、<code>ans = 0</code>，从 <code>(x, y)</code> 开始 DFS；</li>
+<li>输出 <code>ans</code>。</li>
+</ol>
+<p><strong>复杂度</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">单次 O(n²)，共 O(mn²)</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间</td>
+<td style="text-align: left;">O(n²)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>参考代码</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">=</span><span class="mi">105</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="n">m</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">];</span><span class="c1">//图 graph</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">ans</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="c1">//能到达的位置数</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">vis</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">];</span><span class="c1">//访问数组</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">=</span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">};</span><span class="c1">//上、下、左、右</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">dy</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">-1</span><span class="p">,</span><span class="mi">1</span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">){</span>
+<span class="w">    </span><span class="n">vis</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ans</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;</span><span class="mi">4</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">nx</span><span class="o">=</span><span class="n">x</span><span class="o">+</span><span class="n">dx</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">ny</span><span class="o">=</span><span class="n">y</span><span class="o">+</span><span class="n">dy</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">nx</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">||</span><span class="n">nx</span><span class="o">&gt;</span><span class="n">n</span><span class="o">||</span><span class="n">ny</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">||</span><span class="n">ny</span><span class="o">&gt;</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="c1">//越界</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">vis</span><span class="p">[</span><span class="n">nx</span><span class="p">][</span><span class="n">ny</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="c1">//已访问</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="n">nx</span><span class="p">][</span><span class="n">ny</span><span class="p">]</span><span class="o">==</span><span class="n">G</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="c1">//数字相同不能走</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">n</span><span class="o">&gt;&gt;</span><span class="n">m</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">j</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">            </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">G</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">];</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">m</span><span class="o">--</span><span class="p">){</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">x</span><span class="o">&gt;&gt;</span><span class="n">y</span><span class="p">;</span>
+<span class="w">        </span><span class="n">memset</span><span class="p">(</span><span class="n">vis</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="k">sizeof</span><span class="w"> </span><span class="n">vis</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ans</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">);</span>
+<span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">ans</span><span class="o">&lt;&lt;</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="2p1097-1n">例 2：P1097 1~n 的全排列</h3>
+<p><strong>题目描述</strong></p>
+<p>给定一个正整数 <code>N</code>，输出 <code>1~N</code> 的所有排列，要求按字典序从小到大输出。</p>
+<p>数据范围：<code>1 ≤ N ≤ 9</code>。</p>
+<div class="highlight"><pre><span></span><code>输入：
+2
+输出：
+1 2
+2 1
+</code></pre></div>
+<p><strong>题意归纳</strong></p>
+<p>最标准的“排列型枚举”：第 <code>pos</code> 位放哪个没用过的数，放满 <code>N</code> 位就是一个排列。</p>
+<p><strong>按分析框架走一遍</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">这题的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断</td>
+<td style="text-align: left;">输出全部 <code>n!</code> 个排列，<code>n ≤ 9</code> → 可搜</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案形状</td>
+<td style="text-align: left;">一个序列（顺序有关）→ 排列</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;"><code>pos</code> + <code>used[]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">这一位放哪个 <code>1~n</code> 中没用过的数</td>
+</tr>
+<tr>
+<td style="text-align: left;">终止</td>
+<td style="text-align: left;"><code>pos == n+1</code>，填满就输出</td>
+</tr>
+<tr>
+<td style="text-align: left;">判重</td>
+<td style="text-align: left;"><code>used[]</code> 标记，撤销</td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;"><code>9! = 362880</code>，可接受</td>
+</tr>
+</tbody>
+</table>
+<p><strong>思路</strong></p>
+<p><code>dfs(pos)</code> 填第 <code>pos</code> 位：<code>i</code> 从 1 到 n，跳过用过的，放进 <code>path</code>、标记、递归、撤销。按位置逐个确定、数字从小到大枚举，输出就是字典序。</p>
+<p><strong>关键要点</strong></p>
+<ul>
+<li><code>vis[i]</code> 标记数字 <code>i</code> 是否用过，<code>vis</code> 是“路径断言”，撤销后才能出现在下一个排列里；</li>
+<li>出口 <code>pos == n + 1</code>，写在函数最前面；</li>
+<li><code>path[pos] = i; vis[i] = true; dfs(pos+1); vis[i] = false;</code> 四行成组；</li>
+<li><code>9! = 362880</code>，可枚举。</li>
+</ul>
+<p><strong>算法步骤</strong></p>
+<ol>
+<li>读入 <code>n</code>；</li>
+<li><code>dfs(1)</code>；</li>
+<li>出口输出 <code>path[1..n]</code>；</li>
+<li>分支枚举 1~n，跳过用过的数。</li>
+</ol>
+<p><strong>复杂度</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">O(n × n!)</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间</td>
+<td style="text-align: left;">O(n)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>参考代码</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="mi">15</span><span class="p">];</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">vis</span><span class="p">[</span><span class="mi">15</span><span class="p">];</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">pos</span><span class="o">==</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">){</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">path</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">path</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="o">=</span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">pos</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="3p1099-n">例 3：P1099 n 个整数全排列</h3>
+<p><strong>题目描述</strong></p>
+<p>给定 <code>N</code> 个互不相同的正整数，输出所有排列，要求按字典序从小到大输出。</p>
+<p>数据范围：<code>1 ≤ N ≤ 9</code>，每个正整数小于 <code>100000</code>。</p>
+<div class="highlight"><pre><span></span><code>输入：
+2
+3 2
+输出：
+2 3
+3 2
+</code></pre></div>
+<p><strong>题意归纳</strong></p>
+<p>与例 2 同一个框架，区别在于数不是 <code>1~n</code>，而是给定的任意 <code>n</code> 个数。要把“填第几位”与“具体值”分开。</p>
+<p><strong>按分析框架走一遍</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">这题的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断</td>
+<td style="text-align: left;">输出全部排列，<code>N ≤ 9</code> → 可搜</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案形状</td>
+<td style="text-align: left;">一个序列（顺序有关）→ 排列</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;"><code>pos</code> + <code>used[]</code>（按下标）</td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">这一位放下标 <code>i</code>（未用），输出取 <code>a[path[i]]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">终止</td>
+<td style="text-align: left;"><code>pos == n+1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判重</td>
+<td style="text-align: left;"><code>used[]</code> 按下标标记、撤销</td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;"><code>n!</code>，先 <code>sort</code> 保证字典序</td>
+</tr>
+</tbody>
+</table>
+<p><strong>思路</strong></p>
+<p>先对 <code>a</code> 升序排序，让 <code>a[1] &lt; a[2] &lt; ... &lt; a[n]</code>；再套例 2 的排列代码，<code>i</code> 枚举的是下标，<code>path</code> 存下标，输出时取 <code>a[path[i]]</code>。</p>
+<p><strong>关键要点</strong></p>
+<ul>
+<li>先 <code>sort</code>，否则“下标顺序”不等于“值顺序”，输出不是字典序；</li>
+<li><code>path</code> 存下标、输出时取 <code>a[path[i]]</code>，两者分工固定；</li>
+<li><code>vis</code> 标记的也是下标。</li>
+</ul>
+<p><strong>算法步骤</strong></p>
+<ol>
+<li>读入 <code>n</code> 和 <code>a[1..n]</code>；</li>
+<li><code>sort(a+1, a+1+n)</code>；</li>
+<li><code>dfs(1)</code>，出口输出 <code>a[path[i]]</code>；</li>
+<li>分支枚举下标 1~n，跳过用过的下标。</li>
+</ol>
+<p><strong>复杂度</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">O(n × n! + n log n)</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间</td>
+<td style="text-align: left;">O(n)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>参考代码</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">15</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="mi">15</span><span class="p">];</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">vis</span><span class="p">[</span><span class="mi">15</span><span class="p">];</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">pos</span><span class="o">==</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">){</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">a</span><span class="p">[</span><span class="n">path</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">path</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="o">=</span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">pos</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="n">sort</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">a</span><span class="o">+</span><span class="mi">1</span><span class="o">+</span><span class="n">n</span><span class="p">);</span><span class="c1">//升序，字典序由此保证</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="4p1088">例 4：P1088 选数字</h3>
+<p><strong>题目描述</strong></p>
+<p>从 <code>1~n</code> 中选出 <code>m</code> 个数，同样的数字不能重复选择，按照字典序正序输出所有方案。</p>
+<p>例如从 <code>1</code> 到 <code>4</code> 中选 <code>2</code> 个，按字典序依次输出 <code>1 2</code>、<code>1 3</code>、<code>1 4</code>、<code>2 3</code>、<code>2 4</code>、<code>3 4</code>。</p>
+<p>数据范围：<code>1 ≤ m ≤ n ≤ 20</code>。</p>
+<div class="highlight"><pre><span></span><code>输入：
+4 2
+输出：
+1 2
+1 3
+1 4
+2 3
+2 4
+3 4
+</code></pre></div>
+<p><strong>题意归纳</strong></p>
+<p>组合型枚举：从 <code>n</code> 个数里挑 <code>m</code> 个，不看顺序，递增选取。</p>
+<p><strong>按分析框架走一遍</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">这题的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断</td>
+<td style="text-align: left;">输出全部组合，<code>n, m ≤ 20</code> → 可搜（题目要求输出全部）</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案形状</td>
+<td style="text-align: left;">一组数（不看顺序）→ 组合</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;"><code>pos</code>（已选个数）+ <code>path</code>（已选序列）</td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">解法一：<code>i</code> 从 <code>start</code> 到 <code>n</code>；解法二：第 <code>u</code> 个数选 / 不选</td>
+</tr>
+<tr>
+<td style="text-align: left;">终止</td>
+<td style="text-align: left;">解法一：<code>pos == m+1</code>；解法二：<code>cnt == m</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判重</td>
+<td style="text-align: left;">解法一：<code>start</code> 递增天然去重；解法二：<code>cnt</code> 限制，均无需 <code>vis</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;">解法一 <code>C(n,m)</code>；解法二 <code>2^n</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>思路（解法一：组合框架）</strong></p>
+<p><code>dfs(pos, start)</code> 填第 <code>pos</code> 个数，<code>start</code> 是下一次选择的起点：这一位从 <code>start</code> 到 <code>n</code> 里选，选完后把起点往后推一位（<code>dfs(pos+1, i+1)</code>）。每一层只在“更大的数”里选，天然递增、天然去重，不需要 <code>vis</code>。</p>
+<p><strong>思路（解法二：子集框架）</strong></p>
+<p>换一个视角：不按“第几位”选，而是逐个决定第 <code>u</code> 个数“选还是不选”。<code>cnt</code> 记已经选了几个，<code>cnt == m</code> 时输出。搜索量从 <code>C(n,m)</code> 变成 <code>2^n</code>。</p>
+<p><strong>关键要点</strong></p>
+<ul>
+<li>解法一的核心是 <code>start</code> 参数：递归写 <code>dfs(pos+1, i+1)</code>，下一层只从 <code>i+1</code> 开始；</li>
+<li>解法二的核心是“选 / 不选”两支递归，用 <code>cnt</code> 计数；</li>
+<li>两种写法都天然去重，不需要 <code>vis</code>；</li>
+<li>解法一搜索量小（<code>C(n,m)</code>），解法二更直观但搜索量大（<code>2^n</code>）。</li>
+</ul>
+<p><strong>算法步骤（解法一）</strong></p>
+<ol>
+<li>读入 <code>n, m</code>；</li>
+<li><code>dfs(1, 1)</code>；</li>
+<li>出口 <code>pos == m+1</code> 输出 <code>path[1..m]</code>；</li>
+<li>分支 <code>i</code> 从 <code>start</code> 到 <code>n</code>，<code>path[pos] = i</code>，递归 <code>dfs(pos+1, i+1)</code>。</li>
+</ol>
+<p><strong>复杂度</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">解法一 O(C(n,m) × m)；解法二 O(2^n)</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间</td>
+<td style="text-align: left;">O(n)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>参考代码（解法一：组合框架）</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">=</span><span class="mi">25</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="n">m</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="n">N</span><span class="p">];</span>
+
+<span class="c1">//pos 表示正在选第 pos 个数</span>
+<span class="c1">//start 表示选择的范围是[start,n]</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">start</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">pos</span><span class="o">==</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">){</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">m</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">path</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="n">start</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="n">path</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="o">=</span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">pos</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">n</span><span class="o">&gt;&gt;</span><span class="n">m</span><span class="p">;</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>参考代码（解法二：子集框架）</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">=</span><span class="mi">25</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="n">m</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="n">N</span><span class="p">],</span><span class="n">len</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+
+<span class="c1">//u 表示正在处理第 u 个数，cnt 是已选个数</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">cnt</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">cnt</span><span class="o">==</span><span class="n">m</span><span class="p">){</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">m</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">path</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">u</span><span class="o">==</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="c1">//已经走到头</span>
+<span class="w">    </span><span class="c1">//选</span>
+<span class="w">    </span><span class="n">path</span><span class="p">[</span><span class="o">++</span><span class="n">len</span><span class="p">]</span><span class="o">=</span><span class="n">u</span><span class="p">;</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">u</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">cnt</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="o">--</span><span class="n">len</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">//不选</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">u</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">cnt</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">n</span><span class="o">&gt;&gt;</span><span class="n">m</span><span class="p">;</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="56204">例 5：6204 数字分解</h3>
+<p><strong>题目描述</strong></p>
+<p>编写一个递归函数，要求给定一个正整数 <code>n</code>，输出和为 <code>n</code> 的所有不增的正整数和式。</p>
+<p>数据范围：<code>n ≤ 30</code>。</p>
+<div class="highlight"><pre><span></span><code>输入：
+5
+输出：
+5=5
+5=4+1
+5=3+2
+5=3+1+1
+5=2+2+1
+5=2+1+1+1
+5=1+1+1+1+1
+</code></pre></div>
+<p><strong>题意归纳</strong></p>
+<p>隐式搜索：状态是“剩余还要凑出的和 <code>s</code>”，一步操作是“选一个不超过上一个数的正整数 <code>i</code>”。要求“不增”，即后选的数 ≤ 前一个数，这样既不重复、也符合题意。</p>
+<p><strong>按分析框架走一遍</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">这题的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断</td>
+<td style="text-align: left;">输出所有和式，<code>n ≤ 30</code> → 可搜</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案形状</td>
+<td style="text-align: left;">一串不增的正整数 → 隐式型</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;">剩余和 <code>s</code>、已选序列 <code>path</code>（<code>len</code> 记长度）</td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;"><code>i</code> 从 <code>s</code> 递减到 1，且 <code>i ≤ 上一个数</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">终止</td>
+<td style="text-align: left;"><code>s == 0</code>，输出和式</td>
+</tr>
+<tr>
+<td style="text-align: left;">判重</td>
+<td style="text-align: left;">“不增”天然去重，不需要 <code>vis</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;">与 <code>n</code> 的拆分数同阶，<code>n ≤ 30</code> 可接受</td>
+</tr>
+</tbody>
+</table>
+<p><strong>思路</strong></p>
+<p><code>dfs(s)</code>：出口 <code>s == 0</code> 时按 <code>n=path[1]+path[2]+...</code> 输出；分支让 <code>i</code> 从 <code>s</code> 递减到 1，用 <code>i &gt; path[len]</code> 保证不增。</p>
+<p><strong>关键要点</strong></p>
+<ul>
+<li><code>i</code> 从 <code>s</code> 递减枚举，保证“不增”；</li>
+<li><code>i &gt; path[len]</code> 是去重关键，否则会输出 <code>5=4+1</code> 和 <code>5=1+4</code> 两个；</li>
+<li><code>path</code> 记录和式、<code>len</code> 是长度，回溯时 <code>--len</code>；</li>
+<li>输出第一项前是 <code>=</code>，其后是 <code>+</code>。</li>
+</ul>
+<p><strong>算法步骤</strong></p>
+<ol>
+<li>读入 <code>n</code>；</li>
+<li><code>dfs(n)</code>；</li>
+<li>出口 <code>s == 0</code> 输出和式；</li>
+<li>分支 <code>i</code> 从 <code>s</code> 递减到 1，跳过“比上一个数大”的 <code>i</code>。</li>
+</ol>
+<p><strong>复杂度</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">与 <code>n</code> 的拆分数同阶，<code>n ≤ 30</code> 可接受</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间</td>
+<td style="text-align: left;">O(n)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>参考代码</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="mi">35</span><span class="p">],</span><span class="n">len</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">s</span><span class="o">==</span><span class="mi">0</span><span class="p">){</span>
+<span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">n</span><span class="o">&lt;&lt;</span><span class="s">"="</span><span class="o">&lt;&lt;</span><span class="n">path</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">2</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">len</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"+"</span><span class="o">&lt;&lt;</span><span class="n">path</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="n">s</span><span class="p">;</span><span class="n">i</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">--</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">len</span><span class="o">&gt;</span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">i</span><span class="o">&gt;</span><span class="n">path</span><span class="p">[</span><span class="n">len</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="c1">//保证不增</span>
+<span class="w">        </span><span class="n">path</span><span class="p">[</span><span class="o">++</span><span class="n">len</span><span class="p">]</span><span class="o">=</span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">s</span><span class="o">-</span><span class="n">i</span><span class="p">);</span>
+<span class="w">        </span><span class="o">--</span><span class="n">len</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="6p1813">例 6：P1813 方阵</h3>
+<p><strong>题目描述</strong></p>
+<p>给定一组不同长度的棍子，判断能否将它们首尾相连拼成一个正方形。</p>
+<p>输入第一行是测试用例数 <code>T</code>。每个用例以整数 <code>M</code>（4 ≤ M ≤ 20）开头，后面 <code>M</code> 个整数是棍子长度（1~10000）。</p>
+<div class="highlight"><pre><span></span><code>输入：
+3
+4 1 1 1 1
+5 10 20 30 40 50
+8 1 7 2 6 4 4 3 5
+输出：
+yes
+no
+yes
+</code></pre></div>
+<p><strong>题意归纳</strong></p>
+<p>把 <code>M</code> 根棍子分到“四条边”上，每条边长度相等，所有棍子都用上。先做一步数学判断：总长必须被 4 整除，边长 <code>L = 总长 / 4</code>，否则直接 <code>no</code>。</p>
+<p><strong>按分析框架走一遍</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">这题的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断</td>
+<td style="text-align: left;">判断“能否拼成”（存在性）+ 枚举分配，<code>M ≤ 20</code> → 可搜</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案形状</td>
+<td style="text-align: left;">一个分配（棍子 → 四条边）→ 分派型</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;"><code>p</code>（已放几根）+ <code>sum</code>（当前边已拼长度）</td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">未使用的棍子中，能放进当前边的那些</td>
+</tr>
+<tr>
+<td style="text-align: left;">终止</td>
+<td style="text-align: left;">放完所有棍子 → <code>ok = true</code>；找到即返回</td>
+</tr>
+<tr>
+<td style="text-align: left;">判重</td>
+<td style="text-align: left;"><code>vis</code> 防重复使用；总长判定 + 超长剪枝</td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;"><code>M!</code> / <code>4^M</code> 量级，靠剪枝与提前返回</td>
+</tr>
+</tbody>
+</table>
+<p><strong>思路（写法一：排列棍子 + 按 L 切段）</strong></p>
+<p><code>dfs(p, sum)</code>：<code>p</code> 是已放的层数，<code>sum</code> 是已拼总长。逐根选取尚未使用的棍子接到当前边，当前边放不下就跳过；放完所有棍子即得到一组拼法。</p>
+<p><strong>思路（写法二：四边分派）</strong></p>
+<p><code>dfs(p, s1, s2, s3, s4)</code>：第 <code>p</code> 根棍子尝试放进四条边之一，对应边的和加上 <code>a[p]</code>；放完检查四条边是否都等于 <code>L</code>。</p>
+<p>两种写法都把“每根棍子必须归属一条边”作为选择空间，把“边长限制”作为过滤条件。写法一最坏是 <code>M!</code> 量级，写法二搜索空间 <code>4^M</code>，都要靠“找到即返回”和“当前边超长就剪枝”才跑得动。</p>
+<p><strong>关键要点</strong></p>
+<ul>
+<li>总长不能被 4 整除，直接输出 <code>no</code>；</li>
+<li>边长 <code>L</code>，任何一条边超过 <code>L</code> 都不行；</li>
+<li>找到一组方案就置 <code>ok = true</code> 并尽早返回；</li>
+<li>多组数据每组都要重置 <code>ok</code>、<code>vis</code>。</li>
+</ul>
+<p><strong>算法步骤（写法一）</strong></p>
+<ol>
+<li>读入 <code>T</code>；</li>
+<li>每组读入 <code>M</code> 和 <code>a[1..M]</code>，求总长；</li>
+<li>总长被 4 整除则 <code>L = 总长/4</code>，否则输出 <code>no</code>；</li>
+<li><code>dfs(1, 0)</code>，按 <code>ok</code> 输出 <code>yes</code> / <code>no</code>。</li>
+</ol>
+<p><strong>复杂度</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">写法一最坏 O(M!)，写法二 O(4^M)，都靠剪枝与 <code>ok</code> 提前返回</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间</td>
+<td style="text-align: left;">O(M)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>易错点</strong></p>
+<ul>
+<li>忘记判断总长能否被 4 整除；</li>
+<li>放棍子时超过 <code>L</code> 没有剪掉；</li>
+<li>找到方案后没有提前返回，白搜大量分支；</li>
+<li>多组数据没有重置状态。</li>
+</ul>
+<p><strong>参考代码（写法一：排列棍子 + 按 L 切段）</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">25</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">L</span><span class="p">;</span><span class="c1">//正方形的边长</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">vis</span><span class="p">[</span><span class="mi">25</span><span class="p">];</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="c1">//已找到，终止搜索</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">p</span><span class="o">==</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">){</span><span class="w"> </span><span class="n">ok</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">m</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="c1">//这根棍子已用</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">sum</span><span class="o">%</span><span class="n">L</span><span class="o">+</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&gt;</span><span class="n">L</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="c1">//当前边放不下</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dfs</span><span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">sum</span><span class="o">+</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">T</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">T</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">T</span><span class="o">--</span><span class="p">){</span>
+<span class="w">        </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">m</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">m</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span><span class="w"> </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="n">sum</span><span class="o">+=</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">sum</span><span class="o">%</span><span class="mi">4</span><span class="o">!=</span><span class="mi">0</span><span class="p">){</span>
+<span class="w">            </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"no</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="k">else</span><span class="p">{</span>
+<span class="w">            </span><span class="n">L</span><span class="o">=</span><span class="n">sum</span><span class="o">/</span><span class="mi">4</span><span class="p">;</span>
+<span class="w">            </span><span class="n">ok</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">            </span><span class="n">memset</span><span class="p">(</span><span class="n">vis</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="k">sizeof</span><span class="w"> </span><span class="n">vis</span><span class="p">);</span>
+<span class="w">            </span><span class="n">dfs</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"yes</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"no</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>参考代码（写法二：四边分派）</strong></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">=</span><span class="mi">25</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">N</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">L</span><span class="p">;</span><span class="c1">//正方形边长</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="p">;</span>
+
+<span class="c1">//p 表示正在考察第 p 根，s1~s4 是四条边</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">s1</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">s2</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">s3</span><span class="p">,</span><span class="kt">int</span><span class="w"> </span><span class="n">s4</span><span class="p">){</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">p</span><span class="o">==</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">){</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">L</span><span class="o">==</span><span class="n">s1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">s1</span><span class="o">==</span><span class="n">s2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">s2</span><span class="o">==</span><span class="n">s3</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">s3</span><span class="o">==</span><span class="n">s4</span><span class="p">)</span><span class="w"> </span><span class="n">ok</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">s1</span><span class="o">+</span><span class="n">a</span><span class="p">[</span><span class="n">p</span><span class="p">],</span><span class="n">s2</span><span class="p">,</span><span class="n">s3</span><span class="p">,</span><span class="n">s4</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">s1</span><span class="p">,</span><span class="n">s2</span><span class="o">+</span><span class="n">a</span><span class="p">[</span><span class="n">p</span><span class="p">],</span><span class="n">s3</span><span class="p">,</span><span class="n">s4</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">s1</span><span class="p">,</span><span class="n">s2</span><span class="p">,</span><span class="n">s3</span><span class="o">+</span><span class="n">a</span><span class="p">[</span><span class="n">p</span><span class="p">],</span><span class="n">s4</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">s1</span><span class="p">,</span><span class="n">s2</span><span class="p">,</span><span class="n">s3</span><span class="p">,</span><span class="n">s4</span><span class="o">+</span><span class="n">a</span><span class="p">[</span><span class="n">p</span><span class="p">]);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">T</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">T</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">T</span><span class="o">--</span><span class="p">){</span>
+<span class="w">        </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">m</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">m</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span><span class="w"> </span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="n">sum</span><span class="o">+=</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">sum</span><span class="o">%</span><span class="mi">4</span><span class="o">!=</span><span class="mi">0</span><span class="p">){</span>
+<span class="w">            </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"no</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="k">else</span><span class="p">{</span>
+<span class="w">            </span><span class="n">L</span><span class="o">=</span><span class="n">sum</span><span class="o">/</span><span class="mi">4</span><span class="p">;</span>
+<span class="w">            </span><span class="n">ok</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">            </span><span class="n">dfs</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"yes</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"no</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="_6">八、总结</h2>
+<p><strong>本质</strong></p>
+<p>DFS 沿着一条路径不断深入，走不通就退回最近的岔路口换一条路。它遍历了一棵搜索树，只要解存在、枚举完整、标记与撤销正确，就一定能找到——这就是<strong>完备性</strong>。</p>
+<p><strong>五个量</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;">当前在搜索树的哪个节点，标识状态唯一确定节点，属性状态辅助</td>
+</tr>
+<tr>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">下一步有哪些分支，枚举方式决定分叉数 <code>b</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">出口</td>
+<td style="text-align: left;">什么时候停，分“到达边界”和“找到即止”两类</td>
+</tr>
+<tr>
+<td style="text-align: left;">答案</td>
+<td style="text-align: left;">节点解取当前状态，路径解取沿途选择 <code>path</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">回溯</td>
+<td style="text-align: left;">恢复共享状态，使兄弟分支面对相同的局面</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三类经典类型</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">枚举什么</th>
+<th style="text-align: left;">关键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">网格图</td>
+<td style="text-align: left;">位置</td>
+<td style="text-align: left;">方向数组 + 先过滤后递归</td>
+</tr>
+<tr>
+<td style="text-align: left;">排列</td>
+<td style="text-align: left;">顺序</td>
+<td style="text-align: left;"><code>used[]</code> 标记、撤销，按位置逐个确定</td>
+</tr>
+<tr>
+<td style="text-align: left;">组合与子集</td>
+<td style="text-align: left;">集合</td>
+<td style="text-align: left;">组合用 <code>start</code> 递增，子集用选 / 不选两支</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      本站总访问量 <span id="vercount_value_site_pv">Loading</span> 次 · 访客数 <span id="vercount_value_site_uv">Loading</span> 人 <br> Copyright &copy; 2025 - present oier.fans All Rights Reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="mailto:<admin@oier.fans>" target="_blank" rel="noopener" title="联系邮箱" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.expand"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid.js"></script>
+      
+        <script src="../../../javascripts/external-links.js"></script>
+      
+        <script src="https://vercount.one/js"></script>
+      
+    
+  </body>
+</html>

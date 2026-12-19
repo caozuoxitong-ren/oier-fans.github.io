@@ -1,0 +1,3392 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://oier.fans/%E4%BF%A1%E5%A5%A5%E8%AF%BE%E7%A8%8B%E8%AE%B2%E4%B9%89/GESP-3/GESP3-03_%E4%BD%8D%E8%BF%90%E7%AE%97/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>第 03 课 位运算 - 信奥爱好者 OIer Fans</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Sans:300,300i,400,400i,700,700i%7CFira+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Fira Sans";--md-code-font:"Fira Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#03" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="信奥爱好者 OIer Fans" class="md-header__button md-logo" aria-label="信奥爱好者 OIer Fans" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            信奥爱好者 OIer Fans
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 03 课 位运算
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="red"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2026NOI%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%92%8C%E8%AE%A4%E8%AF%81%E6%97%A5%E5%8E%86/" class="md-tabs__link">
+          
+  
+  
+  信息学奥赛
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_01_%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%85%A5%E9%97%A8/" class="md-tabs__link">
+          
+  
+  
+  C++语法基础
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-01_STL%E8%BF%9B%E9%98%B6/" class="md-tabs__link">
+          
+  
+  
+  CSP-J入门组
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://zh.cppreference.com/cpp" class="md-tabs__link">
+        
+  
+  
+    
+  
+  C++参考手册
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tools/diff-tool/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  文本对比工具
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="信奥爱好者 OIer Fans" class="md-nav__button md-logo" aria-label="信奥爱好者 OIer Fans" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    信奥爱好者 OIer Fans
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    信息学奥赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    信息学奥赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    赛事信息
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    赛事信息
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2026NOI%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%92%8C%E8%AE%A4%E8%AF%81%E6%97%A5%E5%8E%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026NOI系列活动和认证日历
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/CSP-JS%E5%8C%97%E4%BA%AC%E5%8E%86%E5%B9%B4%E5%88%86%E6%95%B0%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    北京地区CSP-JS历年分数线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2025CSP-JS%E5%A4%8D%E8%B5%9B%E5%90%84%E7%9C%81%E5%88%86%E6%95%B0%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025CSP-JS复赛各省分数线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术规则
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    技术规则
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E6%8A%80%E6%9C%AF%E8%A7%84%E5%88%99/NOI%E5%92%8CGESP%E9%BB%98%E8%AE%A4%E7%BC%96%E8%AF%91%E5%99%A8%E7%89%88%E6%9C%AC%E5%8C%BA%E5%88%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NOI和GESP默认编译器版本区别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++语法基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++语法基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_01_%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%85%A5%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 程序设计入门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_02_%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 变量及其输入输出
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_03_%E5%88%86%E6%94%AF%E8%AF%AD%E5%8F%A5%E4%B8%8E%E6%AF%94%E8%BE%83%E8%BF%90%E7%AE%97%E7%AC%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 比较运算符与if语句
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_04_%E5%88%86%E6%94%AF%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 分支嵌套与逻辑运算符
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_05_while%E4%B8%8Edo-while%E5%BE%AA%E7%8E%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 while和do-while循环
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_06_for%E5%BE%AA%E7%8E%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 for循环
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_07_%E5%BE%AA%E7%8E%AF%E8%AF%BB%E5%85%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 循环读入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_08_%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_09_%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%88%86%E6%94%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 循环与分支
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_10_%E5%BE%AA%E7%8E%AF%E5%B5%8C%E5%A5%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 循环嵌套
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_11_%E5%BE%AA%E7%8E%AF%E4%B9%A0%E9%A2%98%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 循环习题分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-01_%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8Estring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 字符串与string
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-05_char%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 char数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-06_%E5%A4%9A%E7%BB%B4%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 多维数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-07_%E6%A0%87%E5%87%86%E5%BA%93%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 标准库函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-10_vector%E5%8F%8A%E5%85%B6%E6%8E%92%E5%BA%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 vector及其排序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSP-J入门组
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSP-J入门组
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-01_STL%E8%BF%9B%E9%98%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 STL进阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-02_%E5%89%8D%E7%BC%80%E5%92%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 前缀和
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-03_%E5%B7%AE%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 差分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-04_%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 唯一分解定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-05_%E9%80%92%E5%BD%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-06_%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 欧几里得算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-07_%E5%BF%AB%E9%80%9F%E5%B9%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 快速幂
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-08_%E7%B4%A0%E6%95%B0%E7%AD%9B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 素数筛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-09_%E5%8F%8C%E6%8C%87%E9%92%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 双指针
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-10_%E6%A0%88%E5%92%8C%E9%98%9F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 栈和队列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-11_%E9%93%BE%E8%A1%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 链表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-12_%E8%B4%AA%E5%BF%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 贪心
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-13_%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 优先队列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-14_%E4%BA%8C%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 二分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-15_%E9%AB%98%E7%B2%BE%E5%BA%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 高精度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J1-16_%E4%BA%8C%E7%BB%B4%E5%89%8D%E7%BC%80%E5%92%8C%E4%B8%8E%E4%BA%8C%E7%BB%B4%E5%B7%AE%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 二维前缀和与二维差分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-01_%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 广度优先搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-02_%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 深度优先搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-03_%E6%90%9C%E7%B4%A2%E5%89%AA%E6%9E%9D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 搜索剪枝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-04_%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E5%85%A5%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 动态规划入门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-05_%E7%BB%8F%E5%85%B8%E7%BA%BF%E6%80%A7%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 经典线性动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-06_%E8%83%8C%E5%8C%85%E8%BF%9B%E9%98%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 背包进阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-07_%E5%8C%BA%E9%97%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 区间动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://zh.cppreference.com/cpp" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++参考手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/diff-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文本对比工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、认识位运算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、认识位运算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 什么是位运算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 为什么要用位运算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 运算对象与结果
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、六个位运算符
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、六个位运算符">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 按位与 &amp;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 按位或 |
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 按位异或 ^
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 按位取反 ~
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 左移 &lt;&lt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 右移 &gt;&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 运算符对照与优先级
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、异或运算的性质
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、异或运算的性质">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 五条基本性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 由性质推出的常用结论
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、常见应用技巧
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、常见应用技巧">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 判断奇偶
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 取位、置位、清零与翻转
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 乘除与 2 的幂
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 交换两个数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-lowbit-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 lowbit：取最低的 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 判断 2 的幂
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、补码与位运算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、补码与位运算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 取反与相反数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 负数的右移
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 符号位的处理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、经典例题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、经典例题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 1：统计二进制中 1 的个数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 2：判断 2 的幂
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 3：找出只出现一次的数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例 4：交换两个数（异或写法）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="03">第 03 课　位运算</h1>
+<p>直接对二进制位进行操作</p>
+<blockquote>
+<p><strong>学习目标</strong>：理解位运算的含义，知道位运算直接对整数在内存中的二进制位进行操作；掌握按位与、按位或、按位异或、按位取反、左移、右移六个运算符的运算规则和真值表；理解异或运算的五条基本性质及其用途；会用位运算判断奇偶、置位清零、交换两数、求 lowbit、消去最低的 1、判断 2 的幂；理解补码表示下取反与相反数的关系、负数右移的符号位处理；能读懂并写出常见的位运算代码。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、认识位运算</h2>
+<h3 id="11">1.1 什么是位运算</h3>
+<p>整数在内存中以二进制补码的形式存储。普通运算（加减乘除）把整数当成一个整体来算，而<strong>位运算</strong>直接对整数二进制表示中的每一位进行操作。</p>
+<p>例如整数 12，用 8 位二进制表示为 <code>00001100</code>。按位取反就是逐位把 0 变 1、1 变 0，得到 <code>11110011</code>。这种「逐位处理」的能力，是普通算术运算没有的。</p>
+<p>C++ 提供了六个位运算符：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">运算符</th>
+<th style="text-align: left;">名称</th>
+<th style="text-align: left;">符号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">按位与</td>
+<td style="text-align: left;">and</td>
+<td style="text-align: left;"><code>&amp;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">按位或</td>
+<td style="text-align: left;">or</td>
+<td style="text-align: left;"><code>\|</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">按位异或</td>
+<td style="text-align: left;">xor</td>
+<td style="text-align: left;"><code>^</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">按位取反</td>
+<td style="text-align: left;">not</td>
+<td style="text-align: left;"><code>~</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">左移</td>
+<td style="text-align: left;">shift left</td>
+<td style="text-align: left;"><code>&lt;&lt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">右移</td>
+<td style="text-align: left;">shift right</td>
+<td style="text-align: left;"><code>&gt;&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="12">1.2 为什么要用位运算</h3>
+<p>位运算有三个突出的优点。</p>
+<p>第一，<strong>运行快</strong>。位运算直接对应 CPU 的底层指令，通常比其他运算更快。</p>
+<p>第二，<strong>表达简洁</strong>。很多对二进制位的操作，用位运算一行就能写完。例如判断奇偶只需 <code>x &amp; 1</code>，判断 2 的幂只需 <code>x &amp; (x - 1)</code>。</p>
+<p>第三，<strong>能做普通运算做不到的事</strong>。比如单独取出一个数的某几位、把某一位翻转、找出二进制中最低的 1，这些都依赖位运算。</p>
+<p>在竞赛中，位运算常用于优化常数、状态压缩、集合表示等场景，是必须熟练掌握的基础工具。</p>
+<h3 id="13">1.3 运算对象与结果</h3>
+<p>位运算的操作数必须是<strong>整数</strong>（包括 <code>char</code>、<code>int</code>、<code>long long</code> 等），不能是浮点数。运算时，参与运算的整数先按其二进制补码逐位计算，结果仍是一个整数。</p>
+<p>为了讲清规则，下面统一用 8 位二进制举例。实际中 <code>int</code> 通常是 32 位，规则完全相同，只是位数更多。涉及符号位时，结果按补码解释。</p>
+<hr />
+<h2 id="_2">二、六个位运算符</h2>
+<h3 id="21">2.1 按位与 <code>&amp;</code></h3>
+<p>规则：两位都为 1，结果为 1；否则为 0。可以记成「有 0 则 0」。</p>
+<p>真值表：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">a</th>
+<th style="text-align: center;">b</th>
+<th style="text-align: center;">a &amp; b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>例如计算 <span class="arithmatex">\(12\ \&amp;\ 10\)</span>：</p>
+<div class="highlight"><pre><span></span><code>12：00001100
+10：00001010
+结果：00001000 = 8
+</code></pre></div>
+<p>按位与常用来<strong>保留某些位、清零某些位</strong>。任何位与 0 相与都得 0，与 1 相与都保持不变。因此要保留一个数的低 4 位，只需 <code>x &amp; 15</code>（15 的二进制是 <code>00001111</code>）。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22">2.2 按位或 <code>|</code></h3>
+<p>规则：两位只要有一个为 1，结果为 1；都为 0 才是 0。可以记成「有 1 则 1」。</p>
+<p>真值表：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">a</th>
+<th style="text-align: center;">b</th>
+<th style="text-align: center;">a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>例如计算 $12\</td>
+<td>\ 10$：</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>12：00001100
+10：00001010
+结果：00001110 = 14
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按位或常用来<strong>把某些位置成 1</strong>。任何位与 1 相或都得 1，与 0 相或都保持不变。要把一个数的第 3 位（从 0 开始数）置为 1，只需 `x</td>
+<td>(1 &lt;&lt; 3)`。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23">2.3 按位异或 <code>^</code></h3>
+<p>规则：两位相同结果为 0，不同结果为 1。可以记成「同为 0，异为 1」。</p>
+<p>真值表：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">a</th>
+<th style="text-align: center;">b</th>
+<th style="text-align: center;">a ^ b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p>例如计算 <span class="arithmatex">\(12\ \wedge\ 10\)</span>：</p>
+<div class="highlight"><pre><span></span><code>12：00001100
+10：00001010
+结果：00000110 = 6
+</code></pre></div>
+<p>异或有两个直观理解：一是「不进位加法」，每一位相加但不向前进位；二是「翻转开关」，与 1 异或就把这一位翻转，与 0 异或就保持原样。异或的性质最多、技巧最丰富，第三章专门展开。</p>
+<h3 id="24">2.4 按位取反 <code>~</code></h3>
+<p>规则：0 变 1，1 变 0，是<strong>一元运算符</strong>，只有一个操作数。</p>
+<p>例如对 12 取反（8 位）：</p>
+<div class="highlight"><pre><span></span><code>12：  00001100
+~12： 11110011
+</code></pre></div>
+<p><code>11110011</code> 作为无符号数是 243，作为 8 位有符号补码则是 -13。取反的结果要按补码来解释，这一点在第五章详细说明。</p>
+<p>注意按位取反 <code>~</code> 与逻辑取反 <code>!</code> 完全不同：<code>~</code> 逐位翻转，<code>!</code> 只判断真假，非 0 变 0、0 变 1。</p>
+<h3 id="25">2.5 左移 <code>&lt;&lt;</code></h3>
+<p>规则：把二进制位整体向左移动若干位，右边空出的位补 0，左边超出的位丢弃。形式为 <code>x &lt;&lt; k</code>，表示左移 k 位。</p>
+<div class="highlight"><pre><span></span><code>3 &lt;&lt; 2：
+3  ：00000011
+结果：00001100 = 12
+</code></pre></div>
+<p>左移一位相当于乘以 2，左移 k 位相当于乘以 <span class="arithmatex">\(2^k\)</span>。因为右边补 0，所以在没有溢出的前提下，<code>x &lt;&lt; k</code> 等价于 <span class="arithmatex">\(x \times 2^k\)</span>。</p>
+<p>左移常用来<strong>构造某一位为 1 的数</strong>：<code>1 &lt;&lt; k</code> 就是第 k 位为 1、其余为 0 的数（从 0 开始数）。例如 <code>1 &lt;&lt; 3</code> 等于 8，二进制 <code>00001000</code>。这是位运算中最常用的写法。</p>
+<h3 id="26">2.6 右移 <code>&gt;&gt;</code></h3>
+<p>规则：把二进制位整体向右移动若干位，左边空出的位如何处理，取决于是否负数。形式为 <code>x &gt;&gt; k</code>。</p>
+<p>对<strong>非负数</strong>，左边补 0，称为逻辑右移：</p>
+<div class="highlight"><pre><span></span><code>12 &gt;&gt; 2：
+12 ：00001100
+结果：00000011 = 3
+</code></pre></div>
+<p>右移一位相当于整除 2（向下取整），右移 k 位相当于整除 <span class="arithmatex">\(2^k\)</span>。12 &gt;&gt; 2 等于 3，与 <span class="arithmatex">\(12 \div 4 = 3\)</span> 一致；13 &gt;&gt; 2 也等于 3，因为 <span class="arithmatex">\(13 \div 4\)</span> 取整是 3。</p>
+<p>对<strong>负数</strong>，C++ 标准未强制规定补 0 还是补 1，主流编译器采用<strong>算术右移</strong>：左边补符号位，即负数补 1。这样 <code>x &gt;&gt; k</code> 对负数也近似等价于除以 <span class="arithmatex">\(2^k\)</span> 后向下取整。竞赛环境通常按算术右移处理，但涉及负数右移时应注意这一差异，尽量让操作数非负。</p>
+<h3 id="27">2.7 运算符对照与优先级</h3>
+<p>六个运算符的对照如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">运算</th>
+<th style="text-align: left;">写法</th>
+<th style="text-align: left;">核心规则</th>
+<th style="text-align: left;">常见用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">按位与</td>
+<td style="text-align: left;"><code>a &amp; b</code></td>
+<td style="text-align: left;">有 0 则 0</td>
+<td style="text-align: left;">保留位、清零、判断奇偶</td>
+</tr>
+<tr>
+<td style="text-align: left;">按位或</td>
+<td style="text-align: left;"><code>a \| b</code></td>
+<td style="text-align: left;">有 1 则 1</td>
+<td style="text-align: left;">置位、合并标记</td>
+</tr>
+<tr>
+<td style="text-align: left;">按位异或</td>
+<td style="text-align: left;"><code>a ^ b</code></td>
+<td style="text-align: left;">同 0 异 1</td>
+<td style="text-align: left;">翻转、去重、交换</td>
+</tr>
+<tr>
+<td style="text-align: left;">按位取反</td>
+<td style="text-align: left;"><code>~a</code></td>
+<td style="text-align: left;">逐位翻转</td>
+<td style="text-align: left;">配合构造掩码</td>
+</tr>
+<tr>
+<td style="text-align: left;">左移</td>
+<td style="text-align: left;"><code>a &lt;&lt; k</code></td>
+<td style="text-align: left;">左移补 0</td>
+<td style="text-align: left;">乘 <span class="arithmatex">\(2^k\)</span>、构造位</td>
+</tr>
+<tr>
+<td style="text-align: left;">右移</td>
+<td style="text-align: left;"><code>a &gt;&gt; k</code></td>
+<td style="text-align: left;">右移（负数补符号位）</td>
+<td style="text-align: left;">整除 <span class="arithmatex">\(2^k\)</span>、取高位</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>优先级从高到低依次为：取反 <code>~</code> → 左移右移 <code>&lt;&lt; &gt;&gt;</code> → 按位与 <code>&amp;</code> → 按位异或 <code>^</code> → 按位或 `</td>
+<td><code>。它们都低于算术运算符</code>+ - * /`，高于关系运算符和逻辑运算符。</td>
+</tr>
+</tbody>
+</table>
+<p>由于优先级容易记错，实际写代码时<strong>一律加括号</strong>，例如写成 <code>x &amp; (1 &lt;&lt; k)</code>、<code>(a ^ b) + c</code>，既安全又清晰。</p>
+<hr />
+<h2 id="_3">三、异或运算的性质</h2>
+<h3 id="31">3.1 五条基本性质</h3>
+<p>设 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span>、<span class="arithmatex">\(c\)</span> 为整数，异或运算满足：</p>
+<ol>
+<li><strong>交换律</strong>：<span class="arithmatex">\(a \wedge b = b \wedge a\)</span></li>
+<li><strong>结合律</strong>：<span class="arithmatex">\((a \wedge b) \wedge c = a \wedge (b \wedge c)\)</span></li>
+<li><strong>恒等律</strong>：<span class="arithmatex">\(a \wedge 0 = a\)</span>（与 0 异或保持不变）</li>
+<li><strong>归零律</strong>：<span class="arithmatex">\(a \wedge a = 0\)</span>（自己与自己异或得 0）</li>
+<li><strong>自反律</strong>：<span class="arithmatex">\(a \wedge a \wedge b = b\)</span>，即 <span class="arithmatex">\(a \wedge (a \wedge b) = b\)</span></li>
+</ol>
+<p>前两条说明异或可以任意交换、结合，一批数异或的结果与顺序无关。后三条是异或技巧的核心：相同的数成对出现时会「抵消」。</p>
+<p>有交换律和结合律做支撑，多个数连写异或时可以随意调整顺序，把相同的数凑到一起抵消，这是异或解题的基本思路。</p>
+<h3 id="32">3.2 由性质推出的常用结论</h3>
+<ul>
+<li>一组数中，出现偶数次的数异或结果为 0，出现奇数次的数保留下来；</li>
+<li>若 <span class="arithmatex">\(a \wedge b = c\)</span>，则 <span class="arithmatex">\(a \wedge c = b\)</span>，<span class="arithmatex">\(b \wedge c = a\)</span>。这是因为两边同时异或 <span class="arithmatex">\(a\)</span> 即可消去 <span class="arithmatex">\(a\)</span>；</li>
+<li>不用临时变量就能交换两个数：<code>a = a ^ b; b = a ^ b; a = a ^ b;</code>。</li>
+</ul>
+<p>异或在「成对抵消」类问题中非常高效，典型例子是「一堆数中只有一个出现一次，其余都出现两次」，把所有数异或起来即可求出那个唯一的数。</p>
+<hr />
+<h2 id="_4">四、常见应用技巧</h2>
+<h3 id="41">4.1 判断奇偶</h3>
+<p>二进制的最低位是 1，数就是奇数；是 0，数就是偶数。用 <code>x &amp; 1</code> 取出最低位即可：</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"奇数"</span><span class="p">;</span>
+<span class="k">else</span><span class="w">       </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"偶数"</span><span class="p">;</span>
+</code></pre></div>
+<p><code>x &amp; 1</code> 的结果非 0 表示奇数。它比 <code>x % 2</code> 稍快，对负数同样适用。</p>
+<h3 id="42">4.2 取位、置位、清零与翻转</h3>
+<p>借助 <code>1 &lt;&lt; k</code> 构造的第 k 位掩码，可以对指定位做精确操作（位编号从 0 开始）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">写法</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">取第 k 位</td>
+<td style="text-align: left;"><code>(x &gt;&gt; k) &amp; 1</code></td>
+<td style="text-align: left;">得到 0 或 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">第 k 位置 1</td>
+<td style="text-align: left;"><code>x \| (1 &lt;&lt; k)</code></td>
+<td style="text-align: left;">原来是 1 则不变</td>
+</tr>
+<tr>
+<td style="text-align: left;">第 k 位清 0</td>
+<td style="text-align: left;"><code>x &amp; ~(1 &lt;&lt; k)</code></td>
+<td style="text-align: left;">原来是 0 则不变</td>
+</tr>
+<tr>
+<td style="text-align: left;">第 k 位翻转</td>
+<td style="text-align: left;"><code>x ^ (1 &lt;&lt; k)</code></td>
+<td style="text-align: left;">0 变 1，1 变 0</td>
+</tr>
+</tbody>
+</table>
+<p>其中 <code>~(1 &lt;&lt; k)</code> 只有第 k 位是 0、其余全是 1，与它相与就能单独清掉第 k 位。</p>
+<h3 id="43-2">4.3 乘除与 2 的幂</h3>
+<p>在不会溢出的前提下：</p>
+<ul>
+<li>左移 k 位等价于乘以 <span class="arithmatex">\(2^k\)</span>：<code>x &lt;&lt; k</code>；</li>
+<li>右移 k 位等价于整除 <span class="arithmatex">\(2^k\)</span>：<code>x &gt;&gt; k</code>。</li>
+</ul>
+<p>需要注意：左移可能溢出，超过类型位数的高位会被丢弃；右移对负数依赖实现，处理负数时要谨慎。</p>
+<h3 id="44">4.4 交换两个数</h3>
+<p>利用异或的自反律，可以不借助临时变量交换两个整数：</p>
+<div class="highlight"><pre><span></span><code><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">// a 现在是原来的 a^b</span>
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">// b = (a^b)^b = 原来的 a</span>
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">// a = (a^b)^a = 原来的 b</span>
+</code></pre></div>
+<p>注意 <span class="arithmatex">\(a\)</span> 与 <span class="arithmatex">\(b\)</span> 必须是不同的变量。如果它们引用同一块内存（例如 <code>swap(x, x)</code>），第一步就把值清成了 0。实际开发中优先用标准库的 <code>swap</code>，这里只作为理解异或性质的例子。</p>
+<h3 id="45-lowbit-1">4.5 lowbit：取最低的 1</h3>
+<p><code>lowbit(x) = x &amp; (-x)</code> 能求出 x 的二进制中最低位的 1 所代表的值。</p>
+<div class="highlight"><pre><span></span><code>x = 12 = 00001100
+-x = -12，其补码中与 x 相同的部分从最低位的 1 开始，往下取反
+x &amp; (-x) = 00000100 = 4
+</code></pre></div>
+<p>12 的二进制最低位的 1 在第 2 位，代表 <span class="arithmatex">\(2^2 = 4\)</span>，所以 lowbit(12) = 4。这个技巧是树状数组的核心，也常用于快速消去最低位的 1：<code>x -= x &amp; -x</code>。</p>
+<h3 id="46-2">4.6 判断 2 的幂</h3>
+<p>2 的幂的二进制只有一个 1，例如 8 是 <code>1000</code>。这样的数减 1 后，那个 1 变成 0，后面的 0 全变成 1，例如 7 是 <code>0111</code>。两者按位与必为 0：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="nf">isPowerOfTwo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>必须加上 <code>x &gt; 0</code>：0 与 -1 相与也是 0，但 0 不是 2 的幂。相关地，<code>x &amp; (x - 1)</code> 还能<strong>消去最低位的 1</strong>，用来统计二进制中 1 的个数。</p>
+<hr />
+<h2 id="_5">五、补码与位运算</h2>
+<h3 id="51">5.1 取反与相反数</h3>
+<p>在补码表示下，<code>~x</code> 与 <code>-x</code> 相差 1：</p>
+<p><span class="arithmatex">\(-x = \sim x + 1\)</span></p>
+<p>这正是求负数补码时「取反加一」的规则。以 8 位的 13 为例：13 是 <code>00001101</code>，取反得 <code>11110010</code>（即 -14），再加 1 得 <code>11110011</code>（即 -13）。所以 <code>~13 = -14</code>，而 <code>-13 = ~13 + 1</code>。</p>
+<p>由此还得到一个常用等式：<span class="arithmatex">\(\sim x = -x - 1\)</span>。记住「取反等于取负再减一」，就不会把 <code>~x</code> 误当成 <code>-x</code>。</p>
+<h3 id="52">5.2 负数的右移</h3>
+<p>对负数右移时，主流编译器采用算术右移，左边补符号位 1。以 8 位为例：</p>
+<div class="highlight"><pre><span></span><code>-8 的补码：11111000
+-8 &gt;&gt; 1 ：11111100 = -4
+-8 &gt;&gt; 2 ：11111110 = -2
+</code></pre></div>
+<p>结果是向负无穷方向取整的除法。-8 &gt;&gt; 1 等于 -4；若是 -7 &gt;&gt; 1，<code>-7</code> 的补码是 <code>11111001</code>，右移一位得 <code>11111100</code>，即 -4，相当于 <span class="arithmatex">\(-7 \div 2\)</span> 向下取整。</p>
+<p>由于 C++ 标准对此未作统一规定，编写可移植代码时，应尽量避免对负数做右移，或明确使用无符号类型。</p>
+<h3 id="53">5.3 符号位的处理</h3>
+<p>位运算不区分符号位和数值位，它对每一位一视同仁。因此对一个负数取反、移位时，符号位也参与运算，得到的是按补码解释的结果。</p>
+<p>例如 <code>~0</code>：0 的所有位都是 0，取反后所有位都是 1，按补码解释就是 -1。同理 <code>~-1</code> 等于 0。这些结论在构造全 1 掩码时很有用。</p>
+<hr />
+<h2 id="_6">六、经典例题</h2>
+<h3 id="1-1">例 1：统计二进制中 1 的个数</h3>
+<p><strong>题目描述</strong></p>
+<p>输入一个非负整数 n，输出它的二进制表示中 1 的个数。</p>
+<div class="highlight"><pre><span></span><code>输入：
+13
+输出：
+3
+</code></pre></div>
+<p><strong>思路</strong></p>
+<p>13 的二进制是 <code>1101</code>，含有 3 个 1。利用 <code>n &amp; (n - 1)</code> 每次消去最低位的 1，数一数消去多少次就得到答案。相比逐位检查 <code>n &amp; 1</code> 再右移，这个方法只循环 1 的个数次，效率更高。</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/*</span>
+<span class="cm">统计二进制中 1 的个数：n &amp; (n-1) 消去最低位的 1</span>
+<span class="cm">*/</span>
+<span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">n</span><span class="p">){</span>
+<span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// 消去最低位的 1</span>
+<span class="w">        </span><span class="n">ans</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="2-2">例 2：判断 2 的幂</h3>
+<p><strong>题目描述</strong></p>
+<p>输入一个整数 n，判断它是不是 2 的整数次幂。是则输出 <code>Yes</code>，否则输出 <code>No</code>。</p>
+<div class="highlight"><pre><span></span><code>输入：
+8
+输出：
+Yes
+</code></pre></div>
+<p><strong>思路</strong></p>
+<p>2 的幂的二进制只有一个 1。用 <code>n &amp; (n - 1)</code> 消去唯一的 1 后结果为 0。同时要保证 n 为正，因为 0 满足 <code>0 &amp; -1 == 0</code>，但它不是 2 的幂。</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/*</span>
+<span class="cm">判断 2 的幂：正数且 n &amp; (n-1) 为 0</span>
+<span class="cm">*/</span>
+<span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Yes"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"No"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="3">例 3：找出只出现一次的数</h3>
+<p><strong>题目描述</strong></p>
+<p>输入 n 个整数，其中有一个数只出现一次，其余每个数都恰好出现两次。输出那个只出现一次的数。</p>
+<div class="highlight"><pre><span></span><code>输入：
+5
+1 2 3 2 1
+输出：
+3
+</code></pre></div>
+<p><strong>思路</strong></p>
+<p>根据交换律和结合律，把所有数依次异或，出现两次的数会因 <code>a ^ a = 0</code> 而抵消，与 0 异或又不改变结果，最后剩下的就是只出现一次的数。空间复杂度为 <span class="arithmatex">\(O(1)\)</span>。</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/*</span>
+<span class="cm">找出只出现一次的数：全部异或，成对的数字相互抵消</span>
+<span class="cm">*/</span>
+<span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">        </span><span class="n">ans</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="4">例 4：交换两个数（异或写法）</h3>
+<p><strong>题目描述</strong></p>
+<p>输入两个整数 a 和 b，用异或运算交换它们的值，输出交换后的 a 和 b。</p>
+<div class="highlight"><pre><span></span><code>输入：
+3 5
+输出：
+5 3
+</code></pre></div>
+<p><strong>思路</strong></p>
+<p>连续三次 <code>a = a ^ b; b = a ^ b; a = a ^ b;</code> 即可完成交换，中间不需要临时变量。逐步验证：第一次后 a 是原来的 <code>a^b</code>；第二次 b 变成 <code>(a^b)^b = a</code>；第三次 a 变成 <code>(a^b)^a = b</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/*</span>
+<span class="cm">用异或交换两个整数：a、b 必须是不同的变量</span>
+<span class="cm">*/</span>
+<span class="cp">#include</span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>实际工程中推荐使用 <code>swap(a, b)</code>，此处只用于演示异或的自反律。若 a 与 b 是同一块内存，这种写法会把值清成 0。</p>
+<hr />
+<h2 id="_7">七、总结</h2>
+<p><strong>六个运算符</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">运算</th>
+<th style="text-align: left;">写法</th>
+<th style="text-align: left;">核心规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">按位与</td>
+<td style="text-align: left;"><code>a &amp; b</code></td>
+<td style="text-align: left;">有 0 则 0</td>
+</tr>
+<tr>
+<td style="text-align: left;">按位或</td>
+<td style="text-align: left;"><code>a \| b</code></td>
+<td style="text-align: left;">有 1 则 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">按位异或</td>
+<td style="text-align: left;"><code>a ^ b</code></td>
+<td style="text-align: left;">同 0 异 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">按位取反</td>
+<td style="text-align: left;"><code>~a</code></td>
+<td style="text-align: left;">逐位翻转</td>
+</tr>
+<tr>
+<td style="text-align: left;">左移</td>
+<td style="text-align: left;"><code>a &lt;&lt; k</code></td>
+<td style="text-align: left;">左移补 0，乘 <span class="arithmatex">\(2^k\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">右移</td>
+<td style="text-align: left;"><code>a &gt;&gt; k</code></td>
+<td style="text-align: left;">右移，非负数补 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>异或五性质</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">性质</th>
+<th style="text-align: left;">表达式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">交换律</td>
+<td style="text-align: left;"><span class="arithmatex">\(a \wedge b = b \wedge a\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">结合律</td>
+<td style="text-align: left;"><span class="arithmatex">\((a \wedge b) \wedge c = a \wedge (b \wedge c)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">恒等律</td>
+<td style="text-align: left;"><span class="arithmatex">\(a \wedge 0 = a\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">归零律</td>
+<td style="text-align: left;"><span class="arithmatex">\(a \wedge a = 0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">自反律</td>
+<td style="text-align: left;"><span class="arithmatex">\(a \wedge a \wedge b = b\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>常用技巧</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">需求</th>
+<th style="text-align: left;">写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判断奇偶</td>
+<td style="text-align: left;"><code>x &amp; 1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">取第 k 位</td>
+<td style="text-align: left;"><code>(x &gt;&gt; k) &amp; 1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">第 k 位置 1</td>
+<td style="text-align: left;"><code>x \| (1 &lt;&lt; k)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">第 k 位清 0</td>
+<td style="text-align: left;"><code>x &amp; ~(1 &lt;&lt; k)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">第 k 位翻转</td>
+<td style="text-align: left;"><code>x ^ (1 &lt;&lt; k)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">最低位的 1</td>
+<td style="text-align: left;"><code>x &amp; -x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">消去最低位的 1</td>
+<td style="text-align: left;"><code>x &amp; (x - 1)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判断 2 的幂</td>
+<td style="text-align: left;"><code>x &gt; 0 &amp;&amp; (x &amp; (x - 1)) == 0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">取相反数</td>
+<td style="text-align: left;"><code>~x + 1</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键要记住的</strong></p>
+<ul>
+<li>位运算逐位处理补码，不区分符号位和数值位，结果仍按补码解释；</li>
+<li>与、或、异或分别对应「有 0 则 0」「有 1 则 1」「同 0 异 1」；</li>
+<li>异或的价值在于成对抵消，凡是「出现两次相互消掉」的问题都能想到它；</li>
+<li><code>1 &lt;&lt; k</code> 是构造第 k 位掩码的基本写法，配合与、或、异或可精确操作某一位；</li>
+<li>左移相当于乘 <span class="arithmatex">\(2^k\)</span>，右移相当于整除 <span class="arithmatex">\(2^k\)</span>，但要注意溢出与负数右移的实现差异；</li>
+<li>补码下 <code>~x = -x - 1</code>，<code>-x = ~x + 1</code>，不要把取反误当成取负；</li>
+<li>位运算符优先级容易出错，实际代码一律用括号明确结合顺序。</li>
+</ul>
+<p><strong>一句话</strong>：位运算就是逐位操作二进制补码，记住与、或、异或的三条规则和异或的成对抵消性质，再掌握 <code>1 &lt;&lt; k</code>、<code>x &amp; -x</code>、<code>x &amp; (x-1)</code> 这几个常用式子，三级考试和竞赛中的位运算题就能从容应对。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      本站总访问量 <span id="vercount_value_site_pv">Loading</span> 次 · 访客数 <span id="vercount_value_site_uv">Loading</span> 人 <br> Copyright &copy; 2025 - present oier.fans All Rights Reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="mailto:<admin@oier.fans>" target="_blank" rel="noopener" title="联系邮箱" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.expand"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid.js"></script>
+      
+        <script src="../../../javascripts/external-links.js"></script>
+      
+        <script src="https://vercount.one/js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3482 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://oier.fans/%E4%BF%A1%E5%A5%A5%E8%AF%BE%E7%A8%8B%E8%AE%B2%E4%B9%89/CSP-J%E5%85%A5%E9%97%A8%E7%BB%84/J2-06_%E8%83%8C%E5%8C%85%E8%BF%9B%E9%98%B6/">
+      
+      
+        <link rel="prev" href="../J2-05_%E7%BB%8F%E5%85%B8%E7%BA%BF%E6%80%A7%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">
+      
+      
+        <link rel="next" href="../J2-07_%E5%8C%BA%E9%97%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>06 背包进阶 - 信奥爱好者 OIer Fans</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Sans:300,300i,400,400i,700,700i%7CFira+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Fira Sans";--md-code-font:"Fira Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#06" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="信奥爱好者 OIer Fans" class="md-header__button md-logo" aria-label="信奥爱好者 OIer Fans" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            信奥爱好者 OIer Fans
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              06 背包进阶
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="red"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2026NOI%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%92%8C%E8%AE%A4%E8%AF%81%E6%97%A5%E5%8E%86/" class="md-tabs__link">
+          
+  
+  
+  信息学奥赛
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_01_%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%85%A5%E9%97%A8/" class="md-tabs__link">
+          
+  
+  
+  C++语法基础
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../J1-01_STL%E8%BF%9B%E9%98%B6/" class="md-tabs__link">
+          
+  
+  
+  CSP-J入门组
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://zh.cppreference.com/cpp" class="md-tabs__link">
+        
+  
+  
+    
+  
+  C++参考手册
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tools/diff-tool/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  文本对比工具
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="信奥爱好者 OIer Fans" class="md-nav__button md-logo" aria-label="信奥爱好者 OIer Fans" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    信奥爱好者 OIer Fans
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    信息学奥赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    信息学奥赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    赛事信息
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    赛事信息
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2026NOI%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%92%8C%E8%AE%A4%E8%AF%81%E6%97%A5%E5%8E%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026NOI系列活动和认证日历
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/CSP-JS%E5%8C%97%E4%BA%AC%E5%8E%86%E5%B9%B4%E5%88%86%E6%95%B0%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    北京地区CSP-JS历年分数线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF/2025CSP-JS%E5%A4%8D%E8%B5%9B%E5%90%84%E7%9C%81%E5%88%86%E6%95%B0%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025CSP-JS复赛各省分数线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术规则
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    技术规则
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E4%BF%A1%E6%81%AF%E5%AD%A6%E5%A5%A5%E8%B5%9B/%E6%8A%80%E6%9C%AF%E8%A7%84%E5%88%99/NOI%E5%92%8CGESP%E9%BB%98%E8%AE%A4%E7%BC%96%E8%AF%91%E5%99%A8%E7%89%88%E6%9C%AC%E5%8C%BA%E5%88%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NOI和GESP默认编译器版本区别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++语法基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++语法基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_01_%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%85%A5%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 程序设计入门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_02_%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 变量及其输入输出
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_03_%E5%88%86%E6%94%AF%E8%AF%AD%E5%8F%A5%E4%B8%8E%E6%AF%94%E8%BE%83%E8%BF%90%E7%AE%97%E7%AC%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 比较运算符与if语句
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_04_%E5%88%86%E6%94%AF%E5%B5%8C%E5%A5%97%E4%B8%8E%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 分支嵌套与逻辑运算符
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_05_while%E4%B8%8Edo-while%E5%BE%AA%E7%8E%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 while和do-while循环
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_06_for%E5%BE%AA%E7%8E%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 for循环
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_07_%E5%BE%AA%E7%8E%AF%E8%AF%BB%E5%85%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 循环读入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_08_%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_09_%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%88%86%E6%94%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 循环与分支
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_10_%E5%BE%AA%E7%8E%AF%E5%B5%8C%E5%A5%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 循环嵌套
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C1_11_%E5%BE%AA%E7%8E%AF%E4%B9%A0%E9%A2%98%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 循环习题分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-01_%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8Estring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 字符串与string
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-05_char%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 char数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-06_%E5%A4%9A%E7%BB%B4%E6%95%B0%E7%BB%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 多维数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-07_%E6%A0%87%E5%87%86%E5%BA%93%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 标准库函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../C%2B%2B%E8%AF%AD%E6%B3%95%E5%9F%BA%E7%A1%80/C2-10_vector%E5%8F%8A%E5%85%B6%E6%8E%92%E5%BA%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 vector及其排序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSP-J入门组
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSP-J入门组
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-01_STL%E8%BF%9B%E9%98%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 STL进阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-02_%E5%89%8D%E7%BC%80%E5%92%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 前缀和
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-03_%E5%B7%AE%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 差分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-04_%E5%94%AF%E4%B8%80%E5%88%86%E8%A7%A3%E5%AE%9A%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 唯一分解定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-05_%E9%80%92%E5%BD%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 递归
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-06_%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 欧几里得算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-07_%E5%BF%AB%E9%80%9F%E5%B9%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 快速幂
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-08_%E7%B4%A0%E6%95%B0%E7%AD%9B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 素数筛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-09_%E5%8F%8C%E6%8C%87%E9%92%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 双指针
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-10_%E6%A0%88%E5%92%8C%E9%98%9F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 栈和队列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-11_%E9%93%BE%E8%A1%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 链表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-12_%E8%B4%AA%E5%BF%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 贪心
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-13_%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 优先队列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-14_%E4%BA%8C%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 二分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-15_%E9%AB%98%E7%B2%BE%E5%BA%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 高精度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J1-16_%E4%BA%8C%E7%BB%B4%E5%89%8D%E7%BC%80%E5%92%8C%E4%B8%8E%E4%BA%8C%E7%BB%B4%E5%B7%AE%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 二维前缀和与二维差分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2阶段
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2阶段
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-01_%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 广度优先搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-02_%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 深度优先搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-03_%E6%90%9C%E7%B4%A2%E5%89%AA%E6%9E%9D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 搜索剪枝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-04_%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E5%85%A5%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 动态规划入门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-05_%E7%BB%8F%E5%85%B8%E7%BA%BF%E6%80%A7%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 经典线性动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 背包进阶
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 背包进阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、统一视角：从 0/1 背包出发
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、统一视角：从 0/1 背包出发">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 背包问题的通用模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 0/1 背包回顾：完整推导与空间优化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 完全背包与遍历方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 变式地图
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、多重背包：每件有固定数量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、多重背包：每件有固定数量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 题目与问题模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 方法一：暴力枚举选几件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 方法二：二进制拆分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 两种方法对比
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 状态、转移与目标
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-p3404" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 参考代码（P3404 二进制拆分）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 精简写法：边拆边做
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、分组背包：每组最多选一件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、分组背包：每组最多选一件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 题目与问题模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 关键：三重循环的顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-t1272" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 参考代码（T1272，二维完整形式）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 空间优化版本（一维）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、混合背包：三种规则混在一起
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、混合背包：三种规则混在一起">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 题目与问题模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 分类型转移
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-t1270" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 参考代码（T1270）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../J2-07_%E5%8C%BA%E9%97%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 区间动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://zh.cppreference.com/cpp" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++参考手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/diff-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文本对比工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、统一视角：从 0/1 背包出发
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、统一视角：从 0/1 背包出发">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 背包问题的通用模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 0/1 背包回顾：完整推导与空间优化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 完全背包与遍历方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 变式地图
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、多重背包：每件有固定数量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、多重背包：每件有固定数量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 题目与问题模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 方法一：暴力枚举选几件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 方法二：二进制拆分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 两种方法对比
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 状态、转移与目标
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-p3404" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 参考代码（P3404 二进制拆分）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 精简写法：边拆边做
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、分组背包：每组最多选一件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、分组背包：每组最多选一件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 题目与问题模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 关键：三重循环的顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-t1272" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 参考代码（T1272，二维完整形式）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 空间优化版本（一维）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、混合背包：三种规则混在一起
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、混合背包：三种规则混在一起">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 题目与问题模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 分类型转移
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-t1270" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 参考代码（T1270）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="06">第 06 课　背包进阶</h1>
+<p>多重背包、分组背包、混合背包</p>
+<blockquote>
+<p><strong>学习目标</strong>：会用统一的问题模型描述每种背包（<span class="arithmatex">\(n\)</span> 种物品、容量 <span class="arithmatex">\(V\)</span>、重 <span class="arithmatex">\(w_i\)</span> 值 <span class="arithmatex">\(v_i\)</span>、每种能选几件）；理解 0/1 背包容量倒序、完全背包容量正序的原因；掌握多重背包的暴力枚举与二进制拆分写法、分组背包的组内互斥处理、混合背包的分类型遍历；能准确判断每种背包该用正序还是倒序。</p>
+</blockquote>
+<hr />
+<h2 id="01">一、统一视角：从 0/1 背包出发</h2>
+<h3 id="11">1.1 背包问题的通用模型</h3>
+<p>先把所有背包共用的框架写清楚，后面每章都在这个框架上只改动一处"数量约束"。</p>
+<blockquote>
+<p><strong>背包问题的一般模型</strong>：给定 <span class="arithmatex">\(n\)</span> 种物品和一个容量为 <span class="arithmatex">\(V\)</span> 的背包。第 <span class="arithmatex">\(i\)</span> 种物品的重量为 <span class="arithmatex">\(w_i\)</span>、价值为 <span class="arithmatex">\(v_i\)</span>（<span class="arithmatex">\(i=1,2,\dots,n\)</span>）。每种物品可选的数量由题目规定——只能选一件、可以选无限件，或最多选 <span class="arithmatex">\(m_i\)</span> 件。要求选择若干物品装入背包，在<strong>总重量不超过 <span class="arithmatex">\(V\)</span></strong> 的前提下，使<strong>总价值最大</strong>。</p>
+</blockquote>
+<p>几个术语统一一下：<span class="arithmatex">\(n\)</span> 是物品的<strong>种数</strong>，不是总件数；"重量"泛指题目给的消耗量，可能是体积、时间、花费；"价值"泛指要优化的收益，也可能是重要性、得分。模型本身与这些名字无关。</p>
+<p>全文统一使用下面这组记号，后面每一章、每段代码都遵守它：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">记号</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">物品种数</td>
+<td style="text-align: left;"><span class="arithmatex">\(n\)</span></td>
+<td style="text-align: left;">不是总件数</td>
+</tr>
+<tr>
+<td style="text-align: left;">背包容量</td>
+<td style="text-align: left;"><span class="arithmatex">\(V\)</span></td>
+<td style="text-align: left;">代码中大写 <code>V</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">第 i 种重量</td>
+<td style="text-align: left;"><span class="arithmatex">\(w_i\)</span></td>
+<td style="text-align: left;">代码中 <code>w[i]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">第 i 种价值</td>
+<td style="text-align: left;"><span class="arithmatex">\(v_i\)</span></td>
+<td style="text-align: left;">代码中 <code>v[i]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">第 i 种件数/数量</td>
+<td style="text-align: left;"><span class="arithmatex">\(m_i\)</span></td>
+<td style="text-align: left;">最多可选几件，代码中 <code>m[i]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-01">1.2 0/1 背包回顾：完整推导与空间优化</h3>
+<blockquote>
+<p><strong>问题模型</strong>：给定 <span class="arithmatex">\(n\)</span> 种物品和容量为 <span class="arithmatex">\(V\)</span> 的背包，第 <span class="arithmatex">\(i\)</span> 种物品重 <span class="arithmatex">\(w_i\)</span>、值 <span class="arithmatex">\(v_i\)</span>，<strong>每种恰好一件</strong>（选或不选）。求总重不超过 <span class="arithmatex">\(V\)</span> 时的最大总价值。</p>
+</blockquote>
+<p>这是数量约束最简单的一种。先用<strong>二维状态</strong>完整推导，再压成一维。</p>
+<p><strong>状态函数</strong>：<code>dp[i][j]</code> 表示只考虑前 i 件物品、容量不超过 j 时能取得的最大价值。</p>
+<p><strong>状态转移方程</strong>：对第 i 件，有选或不选两种决定——</p>
+<p><code>dp[i][j] = max( dp[i-1][j],  dp[i-1][j-w[i]] + v[i] )</code>　（j ≥ w[i]）</p>
+<p>第一项是不选第 i 件，直接继承前 i-1 件在容量 j 下的最优值；第二项是选第 i 件，占用 <code>w[i]</code> 容量、得到 <code>v[i]</code> 价值，剩下的容量 <code>j-w[i]</code> 从前 i-1 件里取最优。</p>
+<p><strong>边界条件</strong>：<code>dp[0][j] = 0</code>（一件都不考虑，价值为 0）。<strong>目标解</strong>：<code>dp[n][V]</code>。填表时 i、j 都从小往大顺序枚举，因为 <code>dp[i][j]</code> 只依赖上一行 <code>dp[i-1][·]</code>。</p>
+<p><strong>空间优化</strong>：第 i 行只用到第 i-1 行，可以把行号压掉，用一维 <code>dp[j]</code> 滚动。压成一维后，容量 j 必须<strong>倒序</strong>枚举：</p>
+<div class="highlight"><pre><span></span><code>for(int i=1;i&lt;=n;i++)
+    for(int j=V;j&gt;=w[i];j--)
+        dp[j]=max(dp[j], dp[j-w[i]]+v[i]);
+</code></pre></div>
+<p>倒序时 <code>dp[j-w[i]]</code> 还在左边、没被第 i 件更新，读到的正是二维式里的 <code>dp[i-1][j-w[i]]</code>。若写成正序，<code>dp[j-w[i]]</code> 已是本轮新值，第 i 件就会被重复选。</p>
+<h3 id="13">1.3 完全背包与遍历方向</h3>
+<blockquote>
+<p><strong>问题模型</strong>：给定 <span class="arithmatex">\(n\)</span> 种物品和容量为 <span class="arithmatex">\(V\)</span> 的背包，第 <span class="arithmatex">\(i\)</span> 种物品重 <span class="arithmatex">\(w_i\)</span>、值 <span class="arithmatex">\(v_i\)</span>，<strong>每种可选无限件</strong>。求总重不超过 <span class="arithmatex">\(V\)</span> 时的最大总价值。</p>
+</blockquote>
+<p>二维状态同样是 <code>dp[i][j]</code>：只考虑前 i 种物品、容量不超过 j 时的最大价值。转移式为——</p>
+<p><code>dp[i][j] = max( dp[i-1][j],  dp[i][j-w[i]] + v[i] )</code>　（j ≥ w[i]）</p>
+<p>与 0/1 背包只差第二项的下标：选第 i 件后，还能继续选第 i 件，所以用的是<strong>本行</strong>的 <code>dp[i][j-w[i]]</code>，而不是上一行的 <code>dp[i-1][j-w[i]]</code>。这一处下标差别，正是"无限件"的来源。</p>
+<p><strong>空间优化</strong>压成一维 <code>dp[j]</code> 后，容量 j 改为<strong>正序</strong>：</p>
+<div class="highlight"><pre><span></span><code>for(int i=1;i&lt;=n;i++)
+    for(int j=w[i];j&lt;=V;j++)
+        dp[j]=max(dp[j], dp[j-w[i]]+v[i]);
+</code></pre></div>
+<p>正序时 <code>dp[j-w[i]]</code> 是本轮已更新的值，对应二维式里的 <code>dp[i][j-w[i]]</code>，里面已经含了第 i 件，于是可以再选一次，达到"无限件"的效果。</p>
+<p>一句话记住：<strong>倒序 = 01，正序 = 完全</strong>。所有进阶变式，本质上都是在决定"容量往哪个方向走，以及第 i 件能贡献几次"。</p>
+<h3 id="14">1.4 变式地图</h3>
+<p>把 0/1 背包的条件改变一下，就得到下面三种背包：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">改变的条件</th>
+<th style="text-align: left;">得到的变式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每件从"1 个"变成"m 个"</td>
+<td style="text-align: left;">多重背包</td>
+</tr>
+<tr>
+<td style="text-align: left;">物品分成若干组，组内只能选一个</td>
+<td style="text-align: left;">分组背包</td>
+</tr>
+<tr>
+<td style="text-align: left;">有的 01、有的完全、有的多重混在一起</td>
+<td style="text-align: left;">混合背包</td>
+</tr>
+</tbody>
+</table>
+<p>它们的公共骨架始终是"枚举物品 → 枚举容量 → 做选择"，差别只在细节。下面逐个拆解。</p>
+<hr />
+<h2 id="_1">二、多重背包：每件有固定数量</h2>
+<h3 id="21">2.1 题目与问题模型</h3>
+<blockquote>
+<p><strong>问题模型</strong>：给定 <span class="arithmatex">\(n\)</span> 种物品和一个容量为 <span class="arithmatex">\(V\)</span> 的背包。第 <span class="arithmatex">\(i\)</span> 种物品重量 <span class="arithmatex">\(w_i\)</span>、价值 <span class="arithmatex">\(v_i\)</span>，<strong>最多可选 <span class="arithmatex">\(m_i\)</span> 件</strong>（数量有限，但不止一件）。求总重不超过 <span class="arithmatex">\(V\)</span> 时的最大总价值。</p>
+</blockquote>
+<p>和 0/1 背包相比，只把"每种 1 件"改成"每种 <span class="arithmatex">\(m_i\)</span> 件"，其余完全相同。</p>
+<p><strong>例题 P3404 宝物筛选（加强版）</strong>：小 FF 找到了宝物室，里面有 <span class="arithmatex">\(n\)</span> 种宝物，每种价值 <span class="arithmatex">\(v_i\)</span>、重量 <span class="arithmatex">\(w_i\)</span>、共 <span class="arithmatex">\(m_i\)</span> 件。采集车最大载重为 <span class="arithmatex">\(V\)</span>，在不超载的前提下使装走的宝物价值和最大。</p>
+<div class="highlight"><pre><span></span><code>输入：
+4 20
+3 9 3
+5 9 1
+9 4 2
+8 1 3
+输出：
+47
+</code></pre></div>
+<p>第一行是种数 <span class="arithmatex">\(n\)</span> 和最大载重 <span class="arithmatex">\(V\)</span>；接下来 <span class="arithmatex">\(n\)</span> 行每行三个数，依次是<strong>价值 <span class="arithmatex">\(v_i\)</span>、重量 <span class="arithmatex">\(w_i\)</span>、件数 <span class="arithmatex">\(m_i\)</span></strong>（注意价值在前、重量在后，与前面章节的书写顺序不同）。限制：<span class="arithmatex">\(1 \le n \le 100\)</span>，<span class="arithmatex">\(n \le \sum m_i \le 10^5\)</span>，<span class="arithmatex">\(0 \le V \le 4\times 10^4\)</span>。</p>
+<p>由于总件数最多 <span class="arithmatex">\(10^5\)</span>、拆成 0/1 块后块数也是这个量级，数组要开到 <span class="arithmatex">\(10^5\)</span>；载重最大 <span class="arithmatex">\(4\times 10^4\)</span>，<code>dp</code> 数组开 <code>40005</code>。下面先写暴力枚举，再给出常用的二进制拆分。</p>
+<h3 id="22">2.2 方法一：暴力枚举选几件</h3>
+<p>先用二维状态写清楚思路：<code>dp[i][j]</code> 表示只考虑前 i 种物品、容量不超过 j 时的最大价值。对第 i 种，枚举选几个（设为 k 个）：</p>
+<p><code>dp[i][j] = max( dp[i-1][j-k*w[i]] + k*v[i] )</code>　（<span class="arithmatex">\(0 \le k \le m[i]\)</span>，且 <span class="arithmatex">\(k \cdot w_i \le j\)</span>）</p>
+<p>k=0 就是"不选这一种"，对应 <code>dp[i-1][j]</code>。把 k 从 0 试到 <code>m[i]</code>，取其中最大值，答案一定正确。</p>
+<p><strong>参考代码（二维完整形式）</strong>：下面直接用二维 <code>dp[1005][40005]</code>，与上面的推导式一一对应。注意 <code>v/w/m</code> 分别是价值、重量、件数，<code>V</code> 是背包容量，与全文记号一致。</p>
+<div class="highlight"><pre><span></span><code>/*
+多重背包
+一、状态函数
+    记 dp[i][j] 表示前 i 种物品、背包限制为 j 时的最大价值。
+二、状态转移方程
+    对于第 i 种物品，有 m[i] 个：
+    不选：dp[i][j]=dp[i-1][j]
+    选 k 个（k=1,2,...,m[i]）：j&gt;=k*w[i] 时，dp[i][j]=max(dp[i-1][j-k*w[i]]+k*v[i])
+    综上：dp[i][j]=max(dp[i-1][j-k*w[i]]+k*v[i])，0&lt;=k&lt;=m[i] 且 j&gt;=k*w[i]
+三、边界条件
+    dp[0][j]=0
+四、目标解
+    ans=dp[n][V]
+    时间复杂度 O(V*sum(mi))
+*/
+#include&lt;bits/stdc++.h&gt;
+using namespace std;
+int n,V;
+int v[1005],w[1005],m[1005];
+int dp[1005][40005];//1005*40005*4≈160MB
+int main(){
+    cin&gt;&gt;n&gt;&gt;V;
+    for(int i=1;i&lt;=n;i++) cin&gt;&gt;v[i]&gt;&gt;w[i]&gt;&gt;m[i];
+    //三 边界条件
+    for(int j=0;j&lt;=V;j++) dp[0][j]=0;
+    //二 状态转移方程
+    for(int i=1;i&lt;=n;i++){
+        for(int j=0;j&lt;=V;j++){
+            //不选，正好作为初值
+            dp[i][j]=dp[i-1][j];
+            //选 k 个：1...m[i]（打擂台）
+            for(int k=1;k&lt;=m[i];k++){
+                if(j&gt;=k*w[i]){
+                    dp[i][j]=max(dp[i][j],dp[i-1][j-k*w[i]]+k*v[i]);
+                }
+            }
+        }
+    }
+    //四 目标解
+    cout&lt;&lt;dp[n][V];
+    return 0;
+}
+</code></pre></div>
+<p>这份二维写法把状态记得很完整，但 <code>dp[1005][40005]</code> 约占 160MB。和 0/1 背包一样，第 i 行只依赖第 i-1 行，可以<strong>空间优化</strong>压成一维 <code>dp[j]</code>，容量 j 用<strong>倒序</strong>——保证 <code>dp[j-k*w[i]]</code> 还是上一行的旧值：</p>
+<div class="highlight"><pre><span></span><code>for(int i=1;i&lt;=n;i++)                          // 枚举物品
+    for(int j=V;j&gt;=w[i];j--)                   // 容量倒序
+        for(int k=1;k&lt;=m[i] &amp;&amp; k*w[i]&lt;=j;k++)  // 枚举选几个
+            dp[j]=max(dp[j], dp[j-k*w[i]]+k*v[i]);
+</code></pre></div>
+<p>这个写法好在直观，坏在慢——第 <span class="arithmatex">\(i\)</span> 种物品每个容量都要试 <span class="arithmatex">\(m_i\)</span> 次，总复杂度 <span class="arithmatex">\(O\left(V\sum_{i=1}^{n} m_i\right)\)</span>。优化的方向就是<strong>减少"选几个"的枚举次数</strong>。</p>
+<h3 id="23">2.3 方法二：二进制拆分</h3>
+<p>把 <code>m</code> 个物品拆成 <code>1, 2, 4, ...</code> 这样的若干块，每块看成一件新的 0/1 物品。比如 <code>m=10</code> 拆成 <code>1+2+4+3</code>（最后一块是余数），<code>m=2</code> 拆成 <code>1+1</code>。</p>
+<p>为什么这样拆？因为 <code>1, 2, 4, ..., 2^k</code> 能组合出从 0 到它们之和的<strong>任意整数</strong>，且每个数只有一种组合方式。这样"选几块"就等价于"原物品选几个"，既不会漏也不会重复。第 <span class="arithmatex">\(i\)</span> 种物品被拆成 <span class="arithmatex">\(\lfloor \log_2 m_i \rfloor + 1\)</span> 块，是 <span class="arithmatex">\(\log m_i\)</span> 级别，远小于 <span class="arithmatex">\(m_i\)</span>。</p>
+<p>用 P3404 的样例验证拆分过程（每行是 <code>价值 重量 件数</code>，拆出的块写成 <code>重量, 价值</code>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">原物品 (v, w, m)</th>
+<th style="text-align: left;">拆出的 0/1 物品 (重量, 价值)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(3, 9, 3)</td>
+<td style="text-align: left;">(9,3)、(18,6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(5, 9, 1)</td>
+<td style="text-align: left;">(9,5)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(9, 4, 2)</td>
+<td style="text-align: left;">(4,9)、(4,9)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8, 1, 3)</td>
+<td style="text-align: left;">(1,8)、(2,16)</td>
+</tr>
+</tbody>
+</table>
+<p>拆完得到 7 块 0/1 物品（<span class="arithmatex">\(3=1+2\)</span>、<span class="arithmatex">\(2=1+1\)</span>、<span class="arithmatex">\(3=1+2\)</span>，最后不足一块的余数单独成块），做一遍 0/1 背包即可，答案 47。</p>
+<h3 id="24">2.4 两种方法对比</h3>
+<p>设第 <span class="arithmatex">\(i\)</span> 种物品有 <span class="arithmatex">\(m_i\)</span> 件（<span class="arithmatex">\(i=1,2,\dots,n\)</span>），两种方法的复杂度如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">时间复杂度</th>
+<th style="text-align: left;">空间</th>
+<th style="text-align: left;">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">暴力枚举件数</td>
+<td style="text-align: left;"><span class="arithmatex">\(O\left(V\sum_{i=1}^{n} m_i\right)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(O(V)\)</span></td>
+<td style="text-align: left;">最好懂，<span class="arithmatex">\(m_i\)</span> 小时够用</td>
+</tr>
+<tr>
+<td style="text-align: left;">二进制拆分</td>
+<td style="text-align: left;"><span class="arithmatex">\(O\left(V\sum_{i=1}^{n} \log m_i\right)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(O(V)\)</span></td>
+<td style="text-align: left;">代码短，竞赛常用</td>
+</tr>
+</tbody>
+</table>
+<p>暴力版对每个容量都要试遍 <span class="arithmatex">\(m_i\)</span> 件，所以复杂度里是 <span class="arithmatex">\(\sum m_i\)</span>；二进制拆分把每种物品压到 <span class="arithmatex">\(\log m_i\)</span> 块，所以是 <span class="arithmatex">\(\sum \log m_i\)</span>。后者把"件数之和"降到"件数取对数之和"，在 <span class="arithmatex">\(m_i\)</span> 较大时优势明显。两种方法答案完全相同，只是效率不同。把暴力枚举和二进制拆分写熟即可。</p>
+<h3 id="25">2.5 状态、转移与目标</h3>
+<p>以二进制拆分为例。拆分后就是标准的 0/1 背包，先用二维状态写四步：</p>
+<ul>
+<li><strong>状态函数</strong>：<code>dp[i][j]</code> 表示只考虑拆出的前 i 块、容量不超过 j 时的最大价值；</li>
+<li><strong>状态转移方程</strong>：对第 i 块 <code>(ww, vv)</code>，<code>dp[i][j] = max( dp[i-1][j], dp[i-1][j-ww] + vv )</code>；</li>
+<li><strong>边界条件</strong>：<code>dp[0][j] = 0</code>；</li>
+<li><strong>目标解</strong>：<code>dp[总块数][V]</code>。</li>
+</ul>
+<p><strong>空间优化</strong>：只依赖上一行，压成一维 <code>dp[j]</code>，容量 j 倒序，转移简化为 <code>dp[j] = max(dp[j], dp[j-ww] + vv)</code>——这就是参考代码里的写法。</p>
+<h3 id="26-p3404">2.6 参考代码（P3404 二进制拆分）</h3>
+<div class="highlight"><pre><span></span><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+const int N=1e5+5;
+int n,V;
+int v[N],w[N],cnt=0;
+long long dp[40005];//V≤4×10^4；价值可能较大，用 long long
+int main(){
+    //输入：读入每种宝物，同时做二进制拆分，拆出的块存入 v[]、w[]
+    cin&gt;&gt;n&gt;&gt;V;
+    for(int i=1;i&lt;=n;i++){
+        int vv,ww,mm;              //价值、重量、件数
+        cin&gt;&gt;vv&gt;&gt;ww&gt;&gt;mm;
+        int k=1;
+        while(k&lt;=mm){
+            ++cnt;
+            v[cnt]=k*vv;           //块的价值
+            w[cnt]=k*ww;           //块的重量
+            mm-=k;
+            k*=2;
+        }
+        if(mm&gt;0){                  //剩余不足一块的部分，单独成块
+            ++cnt;
+            v[cnt]=mm*vv;
+            w[cnt]=mm*ww;
+        }
+    }
+    //三 边界条件
+    for(int j=0;j&lt;=V;j++) dp[j]=0;
+    //二 状态转移方程：拆出的每块做 0/1 背包，容量倒序
+    for(int i=1;i&lt;=cnt;i++){
+        for(int j=V;j&gt;=w[i];j--){
+            dp[j]=max(dp[j],dp[j-w[i]]+v[i]);
+        }
+    }
+    //四 目标解
+    cout&lt;&lt;dp[V];
+    return 0;
+}
+</code></pre></div>
+<p>代码采用"边读边拆"：<code>while(k&lt;=mm)</code> 每次取 1、2、4……块，<code>mm</code> 不断减去已拆的数量；若循环结束时还有剩余 <code>mm&gt;0</code>，再补一块（这就是 <code>10=1+2+4+3</code> 里的那个 3）。这样保证拆出的块能组合出 0 到 m 的任意件数，且不重复。</p>
+<h3 id="27">2.7 精简写法：边拆边做</h3>
+<p>上面 2.6 的写法是"先把每种宝物拆成若干块存进数组，再统一做一遍 0/1 背包"。其实可以省掉"存块"这一步：在转移时直接拆，每拆出一块就立刻当作一件 0/1 物品倒序更新 <code>dp[j]</code>，再用 <code>m[i] -= cnt</code> 扣除已拆的件数。这样拆分与背包合成一个循环，不需要额外的块数组，代码更短。</p>
+<p><code>for(int k=1;m[i];k*=2)</code> 只要 <code>m[i]</code> 还有剩余就继续；<code>cnt=min(k,m[i])</code> 取当前块的大小（最后一块可能不足 2 的幂）；<code>m[i]-=cnt</code> 递减。容量 j 依然<strong>倒序</strong>，保证每一块只被选一次。</p>
+<p>参考代码（P3404 精简写法）：</p>
+<div class="highlight"><pre><span></span><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+const int N=105,M=4e4+5;
+int n,V;
+int v[N],w[N],m[N];
+int dp[M];
+int main(){
+    cin&gt;&gt;n&gt;&gt;V;
+    for(int i=1;i&lt;=n;i++) cin&gt;&gt;v[i]&gt;&gt;w[i]&gt;&gt;m[i];
+    //边界条件
+    for(int j=0;j&lt;=V;j++) dp[j]=0;
+    //状态转移
+    for(int i=1;i&lt;=n;i++){
+        for(int k=1;m[i];k*=2){
+            int cnt=min(k,m[i]);
+            for(int j=V;j&gt;=cnt*w[i];j--){
+                dp[j]=max(dp[j],dp[j-cnt*w[i]]+cnt*v[i]);
+            }
+            m[i]-=cnt;
+        }
+    }
+    //目标解
+    cout&lt;&lt;dp[V];
+    return 0;
+}
+</code></pre></div>
+<p>这份代码与 2.6 完全等价，样例答案同为 47。两种写法只是"拆出来的块要不要先存起来"的差别：2.6 思路更清晰地展示"拆分 + 0/1 背包"两步，本节的精简写法代码更短、竞赛中更常用，也是后面混合背包多重分支采用的写法（见 4.3）。</p>
+<hr />
+<h2 id="_2">三、分组背包：每组最多选一件</h2>
+<h3 id="31">3.1 题目与问题模型</h3>
+<blockquote>
+<p><strong>问题模型</strong>：给定容量为 <span class="arithmatex">\(V\)</span> 的背包。物品被分成若干组，每组中的物品互相冲突，<strong>每组最多选一件</strong>（也可以不选）。求总重不超过 <span class="arithmatex">\(V\)</span> 时的最大总价值。</p>
+</blockquote>
+<p><strong>例题 T1272 【例9.16】分组背包</strong>：旅行者有一个最多装 V 公斤的背包，现有 n 件物品，各有重量 <span class="arithmatex">\(w_i\)</span> 和价值 <span class="arithmatex">\(v_i\)</span>。这些物品被划分为若干组，每组中的物品互相冲突，最多选一件。求哪些物品装进背包可使总重量不超过容量、且价值总和最大。</p>
+<div class="highlight"><pre><span></span><code>输入：
+10 6 3
+2 1 1
+3 3 1
+4 8 2
+6 9 2
+2 8 3
+3 9 3
+输出：
+20
+</code></pre></div>
+<p>第一行三个整数 <span class="arithmatex">\(V\)</span>、<span class="arithmatex">\(n\)</span>、<span class="arithmatex">\(tt\)</span>，依次是背包容量、物品数量、最大组号；第 2 到 <span class="arithmatex">\(n+1\)</span> 行每行三个整数 <span class="arithmatex">\(w_i\)</span>、<span class="arithmatex">\(v_i\)</span>、<span class="arithmatex">\(p\)</span>，分别是重量、价值、所属组号。限制：<span class="arithmatex">\(V \le 200\)</span>，<span class="arithmatex">\(n \le 30\)</span>，<span class="arithmatex">\(tt \le 10\)</span>。</p>
+<p>答案是 20（第 1 组选重 3 值 3 的物品、第 2 组选重 4 值 8 的物品、第 3 组选重 3 值 9 的物品，重量 <code>3+4+3=10</code>，价值 <code>3+8+9=20</code>）。分组背包的下标是二维的——"第几组"和"组内第几件"。</p>
+<h3 id="32">3.2 关键：三重循环的顺序</h3>
+<p>先用二维状态写清楚：<code>dp[i][j]</code> 表示只考虑前 i 组、容量不超过 j 时的最大价值。对第 i 组，组内是"多选一"（也可不选），转移式为——</p>
+<p><code>dp[i][j] = max( dp[i-1][j],  dp[i-1][j-w[i][k]] + v[i][k] )</code>　（对组内每件 k 取最大）</p>
+<p>第一项是该组不选，第二项是选组内第 k 件——都从上一行 <code>dp[i-1][·]</code> 转移，这就保证了每组最多选一件。</p>
+<p><strong>空间优化</strong>压成一维 <code>dp[j]</code> 后，循环顺序必须是：</p>
+<div class="highlight"><pre><span></span><code>for 每一组 i
+    for 容量 j 从 V 倒序到 0
+        for 组内的每件物品 k
+            if j &gt;= w[i][k]: dp[j] = max(dp[j], dp[j-w[i][k]] + v[i][k])
+</code></pre></div>
+<p>容量 j 必须<strong>倒序</strong>，才能在压成一维后仍让 <code>dp[j-w[i][k]]</code> 保持"前 i-1 组"的旧值；若正序，同一组里的多件物品会被依次选进同一个 <code>dp[j]</code>，违反"每组最多选一件"。</p>
+<p>这个错误很隐蔽：正序写在样例上会得到 40（错误），倒序才得到 20。原因是正序时组内前一件物品更新过的 <code>dp[j-w]</code> 会被后一件物品再次利用，相当于同组选了两件。</p>
+<h3 id="33-t1272">3.3 参考代码（T1272，二维完整形式）</h3>
+<p>下面这份代码直接用二维 <code>dp[T][205]</code>，完整保留"第几组"这一维，与上面的推导式一一对应。数据规模很小（V≤200、T≤10），二维数组完全放得下，这样写最直观。</p>
+<div class="highlight"><pre><span></span><code>/*
+分组背包
+一、状态函数
+    记 dp[i][j] 表示前 i 组且背包限制为 j 时的最大价值。
+二、状态转移方程
+    对于每一组：
+    不选 dp[i][j]=dp[i-1][j]
+    选   dp[i][j]=max(dp[i][j], dp[i-1][j-w[i][k]]+v[i][k])
+三、边界条件
+    dp[0][j]=0
+四、目标解
+    ans=dp[T][V]
+*/
+#include&lt;bits/stdc++.h&gt;
+using namespace std;
+const int N=35,T=15;
+int V,n,tt;
+int w[T][N],v[T][N],cnt[T];
+int dp[T][205];
+int main(){
+    cin&gt;&gt;V&gt;&gt;n&gt;&gt;tt;
+    for(int i=1;i&lt;=n;i++){
+        int ww,vv,pp;
+        cin&gt;&gt;ww&gt;&gt;vv&gt;&gt;pp;               //重量、价值、组号
+        ++cnt[pp];
+        w[pp][cnt[pp]]=ww;
+        v[pp][cnt[pp]]=vv;
+    }
+    //三 边界条件
+    for(int j=0;j&lt;=V;j++) dp[0][j]=0;
+    //二 状态转移方程
+    for(int i=1;i&lt;=tt;i++){            //枚举每一组
+        for(int j=0;j&lt;=V;j++){
+            //不选第 i 组
+            dp[i][j]=dp[i-1][j];
+            //选择第 i 组中的一件
+            for(int k=1;k&lt;=cnt[i];k++){
+                if(j&gt;=w[i][k]){
+                    dp[i][j]=max(dp[i][j],dp[i-1][j-w[i][k]]+v[i][k]);
+                }
+            }
+        }
+    }
+    //四 目标解
+    cout&lt;&lt;dp[tt][V];
+    return 0;
+}
+</code></pre></div>
+<p>注意代码里 <code>V</code> 是背包容量、<code>v</code> 是价值、<code>w</code> 是重量、<code>cnt</code> 是每组物品个数，与全文记号一致。</p>
+<h3 id="34">3.4 空间优化版本（一维）</h3>
+<p><code>dp[i][j]</code> 只依赖上一行 <code>dp[i-1][·]</code>，可以压成一维 <code>dp[j]</code>。此时容量 j 必须<strong>倒序</strong>，这正是 3.2 强调的三重循环顺序：</p>
+<div class="highlight"><pre><span></span><code>for(int i=1;i&lt;=tt;i++){                 // 枚举组
+    for(int j=V;j&gt;=0;j--){              // 容量倒序
+        for(int k=1;k&lt;=cnt[i];k++){     // 枚举组内物品
+            if(j&gt;=w[i][k]){
+                dp[j]=max(dp[j], dp[j-w[i][k]]+v[i][k]);
+            }
+        }
+    }
+}
+</code></pre></div>
+<p>注意：分组背包是"组内多选一"，不能简单照搬 0/1 背包的两层循环。判断的标志就是题目里的"每组只能选一个""每个类别只能挑一件"。</p>
+<hr />
+<h2 id="_3">四、混合背包：三种规则混在一起</h2>
+<h3 id="41">4.1 题目与问题模型</h3>
+<blockquote>
+<p><strong>问题模型</strong>：给定 <span class="arithmatex">\(n\)</span> 种物品和容量为 <span class="arithmatex">\(V\)</span> 的背包。第 <span class="arithmatex">\(i\)</span> 种物品重 <span class="arithmatex">\(w_i\)</span>、值 <span class="arithmatex">\(v_i\)</span>，其数量由标记 <span class="arithmatex">\(m_i\)</span> 决定：<strong><span class="arithmatex">\(m_i=0\)</span> 表示无限件，<span class="arithmatex">\(m_i=1\)</span> 表示一件，<span class="arithmatex">\(m_i&gt;1\)</span> 表示最多 <span class="arithmatex">\(m_i\)</span> 件</strong>。求总重不超过 <span class="arithmatex">\(V\)</span> 时的最大总价值。</p>
+</blockquote>
+<p>也就是 0/1、完全、多重三种背包混在同一道题里。处理思路很直接：<strong>按类型分别处理，各走各的遍历方向。</strong></p>
+<p><strong>例题 T1270 【例9.14】混合背包</strong>：旅行者有一个最多装 <span class="arithmatex">\(V\)</span> 公斤的背包，现有 n 件物品，各有重量 <span class="arithmatex">\(w_i\)</span> 和价值 <span class="arithmatex">\(v_i\)</span>。有的物品只可以取一次（0/1），有的可以取无限次（完全），有的取的次数有上限（多重）。求装入背包的物品价值总和最大是多少。</p>
+<div class="highlight"><pre><span></span><code>输入：
+10 3
+2 1 0
+3 3 1
+4 5 4
+输出：
+11
+</code></pre></div>
+<p>第一行两个整数 <span class="arithmatex">\(V\)</span>、<span class="arithmatex">\(n\)</span>，依次是背包容量、物品数量；第 2 到 <span class="arithmatex">\(n+1\)</span> 行每行三个数 <span class="arithmatex">\(w_i\)</span>、<span class="arithmatex">\(v_i\)</span>、<span class="arithmatex">\(m_i\)</span>，分别是重量、价值、数量标记——<strong>若为 0 表示无限件，否则是最多可取的件数</strong>。限制：<span class="arithmatex">\(V \le 200\)</span>，<span class="arithmatex">\(n \le 30\)</span>。</p>
+<p>答案 11：选第一件物品 1 个（重 2 值 1）和第三件物品 2 个（重 8 值 10），总重 10、价值 11。注意第三件的标记是 4，但只选了 2 件——多重背包是"最多 <span class="arithmatex">\(m\)</span> 件"，不是必须选满。</p>
+<h3 id="42">4.2 分类型转移</h3>
+<p>二维状态统一为 <code>dp[i][j]</code>：只考虑前 i 种物品、容量不超过 j 时的最大价值。按 <code>m[i]</code> 分三类写转移式：</p>
+<ul>
+<li><code>m[i]==0</code>（完全）：<code>dp[i][j] = max( dp[i-1][j], dp[i][j-w[i]] + v[i] )</code>——用本行，能重复选；</li>
+<li><code>m[i]==1</code>（0/1）：<code>dp[i][j] = max( dp[i-1][j], dp[i-1][j-w[i]] + v[i] )</code>——用上一行，只选一次；</li>
+<li><code>m[i]&gt;1</code>（多重）：先二进制拆成若干 0/1 块，逐块套 0/1 的转移式。</li>
+</ul>
+<p><strong>空间优化</strong>压成一维 <code>dp[j]</code> 后，三类的容量方向分别对应：</p>
+<ul>
+<li><code>m[i]==0</code>（完全）：容量<strong>正序</strong>，<code>for(j=w[i]; j&lt;=V; j++)</code>；</li>
+<li><code>m[i]==1</code>（0/1）：容量<strong>倒序</strong>，<code>for(j=V; j&gt;=w[i]; j--)</code>；</li>
+<li><code>m[i]&gt;1</code>（多重）：先二进制拆成若干 0/1 物品，再逐块<strong>倒序</strong>。</li>
+</ul>
+<h3 id="43-t1270">4.3 参考代码（T1270）</h3>
+<div class="highlight"><pre><span></span><code>/*
+混合背包
+m[i]=0 完全，m[i]=1 为 01，m[i]&gt;1 多重
+
+一、状态函数（完整形式）
+    记dp[i][j] 表示只考虑前 i 种、容量不超过 j 时的最大价值
+二、状态转移方程（按类型）
+    完全：正序 dp[j]=max(dp[j], dp[j-w]+v)
+    01：  倒序 dp[j]=max(dp[j], dp[j-w]+v)
+    多重：二进制拆分后，倒序 dp[j]=max(dp[j], dp[j-cnt*w]+cnt*v)
+三、边界条件
+    dp[0..V]=0
+四、目标解
+    dp[V]
+
+空间优化：压成一维 dp[j]，完全正序、01 倒序、多重拆分块倒序
+*/
+#include&lt;bits/stdc++.h&gt;
+using namespace std;
+const int N=35,M=205;
+int n,V;
+int w[N],v[N],m[N];
+int dp[M];
+int main(){
+    cin&gt;&gt;V&gt;&gt;n;
+    for(int i=1;i&lt;=n;i++) cin&gt;&gt;w[i]&gt;&gt;v[i]&gt;&gt;m[i];
+    //边界条件
+    for(int j=0;j&lt;=V;j++) dp[j]=0;
+    //状态转移方程
+    for(int i=1;i&lt;=n;i++){
+        if(m[i]==0){//完全背包
+            for(int j=w[i];j&lt;=V;j++){
+                dp[j]=max(dp[j],dp[j-w[i]]+v[i]);
+            }
+        }else if(m[i]==1){//01背包
+            for(int j=V;j&gt;=w[i];j--){
+                dp[j]=max(dp[j],dp[j-w[i]]+v[i]);
+            }
+        }else{//多重背包
+            for(int k=1;m[i]&gt;0;k*=2){
+                int cnt=min(k,m[i]);
+                for(int j=V;j&gt;=w[i]*cnt;j--){
+                    dp[j]=max(dp[j],dp[j-cnt*w[i]]+cnt*v[i]);
+                }
+                m[i]-=cnt;
+            }
+        }
+    }
+    //目标解
+    cout&lt;&lt;dp[V];
+    return 0;
+}
+</code></pre></div>
+<p>这份代码按 <code>m[i]</code> 把三类背包写成三个独立分支，教学上与 4.2 节的三类转移一一对应：完全背包容量<strong>正序</strong>、<code>01</code> 背包容量<strong>倒序</strong>、多重背包用<strong>二进制拆分 + 倒序</strong>。三个分支的转移式只差下标的更新方向，读代码时按"完全正序、01 倒序、多重拆分倒序"逐类核对即可。二进制拆分用 <code>m[i]-=cnt</code> 递减剩余件数，与 P3404 的精简写法一致。</p>
+<hr />
+<h2 id="_4">五、总结</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">背包类型</th>
+<th style="text-align: left;">每件能选几次</th>
+<th style="text-align: left;">一维容量方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0/1</td>
+<td style="text-align: left;">1 次</td>
+<td style="text-align: left;">倒序 <code>V → w[i]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">完全</td>
+<td style="text-align: left;">无数次</td>
+<td style="text-align: left;">正序 <code>w[i] → V</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">多重</td>
+<td style="text-align: left;">m 次（二进制拆分）</td>
+<td style="text-align: left;">块倒序</td>
+</tr>
+<tr>
+<td style="text-align: left;">分组</td>
+<td style="text-align: left;">组内最多 1 件</td>
+<td style="text-align: left;">倒序，组在最外层</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合</td>
+<td style="text-align: left;">视 <code>m[i]</code> 而定</td>
+<td style="text-align: left;">正序 / 倒序按类型分别处理</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      本站总访问量 <span id="vercount_value_site_pv">Loading</span> 次 · 访客数 <span id="vercount_value_site_uv">Loading</span> 人 <br> Copyright &copy; 2025 - present oier.fans All Rights Reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="mailto:<admin@oier.fans>" target="_blank" rel="noopener" title="联系邮箱" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.expand"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid.js"></script>
+      
+        <script src="../../../javascripts/external-links.js"></script>
+      
+        <script src="https://vercount.one/js"></script>
+      
+    
+  </body>
+</html>

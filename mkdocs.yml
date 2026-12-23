@@ -76,8 +76,14 @@ nav:
           - 04 图的基础: 信奥课程讲义/CSP-J入门组/J3-04_图论基础.md
           # - 05 图的应用: 信奥课程讲义/CSP-J入门组/J3-05_图论应用.md
 
+  - GESP训练平台: gesp/gesp-cpp-practice.html
+
   - C++参考手册: https://zh.cppreference.com/cpp
-  - 文本对比工具: tools/diff-tool.md
+
+  - 小工具:
+      - 文本对比工具: tools/diff-tool.md
+      - 义脉树枝图: tools/yimaishuzhitu.html
+
 
   # - OJ平台: http://101.42.90.238/
 
@@ -180,3 +186,6 @@ extra_javascript:
 
   # 网站访问计数器
   - https://vercount.one/js
+
+    # 在新标签页打开
+  - javascripts/open-in-new-tab.js

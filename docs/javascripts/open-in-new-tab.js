@@ -5,8 +5,8 @@
  * ============================================================ */
 (function () {
   var NEW_TAB_TARGETS = [
-    'gesp-cpp-practice.html',   // GESP训练平台
-    'yimaishuzhitu.html'        // 义脉树枝图
+    'gesp-cpp-practice.html'//,   // GESP训练平台
+    // 'yimaishuzhitu.html'        // 义脉树枝图
   ];
 
   function matches(a) {

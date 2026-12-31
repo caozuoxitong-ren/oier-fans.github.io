@@ -76,8 +76,6 @@ nav:
           - 04 图的基础: 信奥课程讲义/CSP-J入门组/J3-04_图论基础.md
           # - 05 图的应用: 信奥课程讲义/CSP-J入门组/J3-05_图论应用.md
 
-  - GESP训练平台: gesp/gesp-cpp-practice.html
-
   - C++参考手册: https://zh.cppreference.com/cpp
 
   - 小工具:
